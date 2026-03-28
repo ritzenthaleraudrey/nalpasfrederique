@@ -1,9 +1,12 @@
+@import "tailwindcss";
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #d5b5ef;
+  background: #ffffff;
   color: #333;
 }
+
 .container {
   max-width: 1100px;
   margin: auto;
@@ -53,6 +56,11 @@ body {
 
 .p {
   color: #222;
+}
+.quoteMag {
+  font-style: italic;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: small;
 }
 .hero {
   position: relative;
@@ -142,7 +150,6 @@ body {
   top: 50%;
   transform: translateY(-50%);
   font-size: 3rem;
-  color: white;
   background: none;
   border: none;
   cursor: pointer;
@@ -156,8 +163,13 @@ body {
 .footer {
   background: #222;
   color: white;
+  position:absolute;
+left:0;
+bottom:0;
+right:0;
   text-align: center;
-  padding: 30px;
+  padding: 10px;
+  width: 100%;
 }
 .footer nav {
   display: flex;

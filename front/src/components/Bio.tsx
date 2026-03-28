@@ -1,6 +1,6 @@
 export default function Bio() {
   return (
-    <section className="card bio reveal">
+    <section className="card bio">
       {/* <img src="/portrait.jpg" className="avatar" alt="Portrait" /> */}
       <div>
         <h3>Frédérique Nalpas</h3>

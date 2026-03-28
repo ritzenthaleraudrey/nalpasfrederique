@@ -1,6 +1,6 @@
 export default function Videos() {
   return (
-    <section className="card video-section reveal">
+    <section className="card video-section">
       <h2>Vidéos</h2>
       <div className="grid">
         <iframe

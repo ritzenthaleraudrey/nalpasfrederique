@@ -9,7 +9,7 @@ export default function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
-    <section className="card gallery reveal" ref={ref}>
+    <section className="card gallery" ref={ref}>
       <h3>Galerie</h3>
       <p>Oeuvres en vente <a href="https://frednalpas.livegalerie.com/" target="_blank">ici</a></p>
       <div className="grid">
