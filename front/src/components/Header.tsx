@@ -6,7 +6,12 @@ export default function Header() {
 
   return (
     <header className="header">
-      <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500">Frédérique Nalpas</h1>
+
+<h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-blue-500 to-indigo-500">
+  <Link to="/" className="hover:opacity-80 transition">
+    Frédérique Nalpas
+  </Link>
+</h1>
       <button className="burger" onClick={() => setOpen(!open)}>
         ☰
       </button>

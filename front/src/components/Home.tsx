@@ -4,7 +4,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="mx-auto max-w-5xl mt-10 p-10 text-center text-white
-        bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 shadow-lg">
+        bg-gradient-to-r from-blue-600 via-pink-500 to-orange-400 shadow-lg">
 
         <h1 className="text-4xl font-bold mb-4">
           L’énergie en live ⚡
@@ -27,7 +27,7 @@ export default function Home() {
           🎬 Vidéos
         </div>
 
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-orange-400 to-yellow-400 shadow">
+        <div className="p-6 text-white font-semibold bg-gradient-to-r from-blue-500 via-pink-500 to-orange-400 shadow">
           📰 Presse
         </div>
 

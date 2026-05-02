@@ -9,7 +9,7 @@ export default function Videos() {
           allowFullScreen
         />
         <iframe
-          src="https://www.youtube.com/embed/VIDEOID2"
+          src="https://www.youtube.com/watch?v=ioyctSEYbLI&t=1s"
           title="Vidéo 2"
           allowFullScreen
         />

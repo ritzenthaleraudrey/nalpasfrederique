@@ -24,7 +24,6 @@ export default function App() {
           <Route path="/bio" element={<BioPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/presse" element={<PressePage />} />
-          {/* <Route path="/admin" element={<BackOfficePage />} /> */}
         </Routes>
       </main>
       <Footer />
