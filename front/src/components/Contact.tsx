@@ -1,126 +1,59 @@
-import { useState } from "react";
-
-type FormData = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
-  message: string;
-};
-
 export default function Contact() {
-  const [form, setForm] = useState<FormData>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    message: "",
-  });
-
-  const [status, setStatus] = useState<string>("");
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("Envoi en cours...");
-
-    const query = `
-      mutation SendContact($input: ContactInput!) {
-        sendContact(input: $input) {
-          success
-          message
-        }
-      }
-    `;
-
-    const variables = { input: form };
-
-    try {
-      const res = await fetch("https://ton-back-graphql.com/graphql", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, variables }),
-      });
-
-      const data = await res.json();
-
-      if (data.data.sendContact.success) {
-        setStatus("Message envoyé ✅");
-        setForm({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          message: "",
-        });
-      } else {
-        setStatus("Erreur : " + data.data.sendContact.message);
-      }
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (e) {
-      setStatus("Erreur réseau 😢");
-    }
-  };
+  const contacts = [
+    {
+      name: "Contact principal",
+      phone: "+33600000000",
+      displayPhone: "+33 6 00 00 00 00",
+      email: "contact@frederique-nalpas.com",
+    },
+    {
+      name: "Booking / Presse",
+      phone: "+33611111111",
+      displayPhone: "+33 6 11 11 11 11",
+      email: "booking@frederique-nalpas.com",
+    },
+  ];
 
   return (
-    <section className="card contact-form">
-      <h2>Contact</h2>
-      <div className="grid">
+    <section className="min-h-screen py-16 px-6 bg-gray-100 flex items-center">
+      <div className="max-w-4xl mx-auto w-full">
+        
+        <h1 className="text-3xl font-bold text-center text-gray-900 mb-12">
+          Contact
+        </h1>
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-row">
-          <input
-            type="text"
-            name="firstName"
-            placeholder="Prénom"
-            value={form.firstName}
-            onChange={handleChange}
-            required
-            />
-          <input
-            type="text"
-            name="lastName"
-            placeholder="Nom"
-            value={form.lastName}
-            onChange={handleChange}
-            required
-          />
+        <div className="flex flex-wrap gap-6 justify-center">
+          {contacts.map((contact, index) => (
+            <div
+              key={index}
+              className="w-full sm:w-[45%] bg-white rounded-2xl shadow-md p-8 text-center hover:shadow-lg transition"
+            >
+              <h2 className="text-lg font-semibold text-gray-800 mb-6">
+                {contact.name}
+              </h2>
+
+              {/* Téléphone */}
+              <a
+                href={`tel:${contact.phone}`}
+                className="flex items-center justify-center gap-3 mb-4 text-gray-700 hover:text-blue-500 transition"
+              >
+                <span className="text-xl">📞</span>
+                <span>{contact.displayPhone}</span>
+              </a>
+
+              {/* Email */}
+              <a
+                href={`mailto:${contact.email}`}
+                className="flex items-center justify-center gap-3 text-gray-700 hover:text-pink-500 transition"
+              >
+                <span className="text-xl">✉️</span>
+                <span>{contact.email}</span>
+              </a>
+            </div>
+          ))}
         </div>
-        <div className="form-row">
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            />
-          <input
-            type="tel"
-            name="phone"
-            placeholder="Téléphone"
-            value={form.phone}
-            onChange={handleChange}
-            />
-        </div>
-        <textarea
-          name="message"
-          placeholder="Votre message"
-          value={form.message}
-          onChange={handleChange}
-          required
-          />
-        <button type="submit" className="btn">
-          Envoyer
-        </button>
-      </form>
-      {status && <p className="status">{status}</p>}
-          </div>
+
+      </div>
     </section>
   );
 }
