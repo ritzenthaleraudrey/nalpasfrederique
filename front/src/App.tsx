@@ -9,7 +9,8 @@ import AgendaPage from "./pages/Agenda";
 import BioPage from "./pages/Bio";
 import ContactPage from "./pages/Contact";
 import PressePage from "./pages/Presse";
-// import { BackOfficePage } from "./pages/BackOffice";
+import Radio from "./pages/Radio";
+import Liens from "./pages/Liens.tsx";
 
 export default function App() {
   return (
@@ -24,6 +25,8 @@ export default function App() {
           <Route path="/bio" element={<BioPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/presse" element={<PressePage />} />
+          <Route path="/radio" element={<Radio />} />
+          <Route path="liens" element={<Liens />} />
         </Routes>
       </main>
       <Footer />

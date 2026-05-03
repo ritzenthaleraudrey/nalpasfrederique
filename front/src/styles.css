@@ -62,19 +62,7 @@ body {
   font-family: 'Courier New', Courier, monospace;
   font-size: small;
 }
-.hero {
-  position: relative;
-  margin-bottom: 20px;
-}
-.hero img {
-  width: 100%;
-  border-radius: 10px;
-}
-.hero-content {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-}
+
 .btn {
   background: #ff4f70;
   border: none;

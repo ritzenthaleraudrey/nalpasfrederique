@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Home() {
   return (
     <div className="text-gray-800">
@@ -16,28 +18,63 @@ export default function Home() {
       </section>
 
       {/* CARTES */}
-      <section className="mx-auto max-w-5xl mt-6 p-6 grid grid-cols-2 md:grid-cols-3 gap-4 bg-gray-200 ">
+      <section className="mx-auto max-w-5xl mt-6 p-6 grid grid-cols-2 md:grid-cols-3 gap-4 bg-gray-100">
 
-        {/* Cartes colorées */}
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-purple-500 to-pink-500 shadow">
+        <Link
+          to="/galerie"
+          className="p-6 text-white font-semibold text-center
+          border-2 border-white
+          shadow-md
+          bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500
+          hover:scale-[1.03] hover:shadow-xl transition"
+        >
           📸 Galerie
-        </div>
+        </Link>
 
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-pink-500 to-orange-400 shadow">
+        <Link
+          to="/videos"
+          className="p-6 text-white font-semibold text-center
+          border-2 border-white
+          shadow-md
+          bg-gradient-to-br from-orange-400 via-pink-500 to-red-500
+          hover:scale-[1.03] hover:shadow-xl transition"
+        >
           🎬 Vidéos
-        </div>
+        </Link>
 
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-blue-500 via-pink-500 to-orange-400 shadow">
+        <Link
+          to="/presse"
+          className="p-6 text-white font-semibold text-center
+          border-2 border-white
+          shadow-md
+          bg-gradient-to-br from-blue-500 via-cyan-400 to-indigo-500
+          hover:scale-[1.03] hover:shadow-xl transition"
+        >
           📰 Presse
-        </div>
+        </Link>
 
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-indigo-500 to-purple-500 shadow">
+        <Link
+          to="/radio"
+          className="p-6 text-white font-semibold text-center
+          border-2 border-white
+          shadow-md
+          bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500
+          hover:scale-[1.03] hover:shadow-xl transition"
+        >
           🎤 TV / Radio
-        </div>
+        </Link>
 
-        <div className="p-6 text-white font-semibold bg-gradient-to-r from-purple-500 to-pink-500 shadow">
+        <Link
+          to="/agenda"
+          className="p-6 text-white font-semibold text-center
+          border-2 border-white
+          shadow-md
+          bg-gradient-to-br from-emerald-400 via-teal-400 to-blue-500
+          hover:scale-[1.03] hover:shadow-xl transition"
+        >
           📅 Agenda
-        </div>
+        </Link>
+
       </section>
 
     </div>

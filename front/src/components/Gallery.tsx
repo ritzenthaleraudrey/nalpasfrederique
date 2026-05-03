@@ -1,41 +1,41 @@
 import { useState } from "react";
 
 // baiser
-import baiser1 from '../../public/baiser/baiser1.jpg';
-import baiser2 from '../../public/baiser/baiser2.jpg';
-import flirt1 from '../../public/baiser/flirt.jpg'
-import flirt2 from '../../public/baiser/flirt-2.jpg';
-import fougueuse from '../../public/baiser/Fougueuse.jpg';
-import sensuialite from '../../public/baiser/sensualite1.jpg';
+import baiser1 from '../../src/assets/baiser/baiser1.jpg';
+import baiser2 from '../../src/assets/baiser/baiser2.jpg';
+import flirt1 from '../../src/assets/baiser/flirt.jpg'
+import flirt2 from '../../src/assets/baiser/flirt-2.jpg';
+import fougueuse from '../../src/assets/baiser/Fougueuse.jpg';
+import sensuialite from '../../src/assets/baiser/sensualite1.jpg';
 
 // amor
-import espace from '../../public/amor/espace.jpg';
-import jamaisSansToi from '../../public/amor/Jamais-sans-toi.jpg';
-import labas from '../../public/amor/labas.jpg';
-import lorientale from '../../public/amor/Lorientale.jpg';
+import espace from '../../src/assets/amor/espace.jpg';
+import jamaisSansToi from '../../src/assets/amor/Jamais-sans-toi.jpg';
+import labas from '../../src/assets/amor/labas.jpg';
+import lorientale from '../../src/assets/amor/Lorientale.jpg';
 
 // envol
-import autoPortrait1 from '../../public/envol/autoportrait1.jpg';
-import autoPortrait2 from '../../public/envol/autoportrait2.jpg';
-import envol1 from '../../public/envol/envol1.jpg';
-import envol2 from '../../public/envol/envol2.jpg';
-import errante from '../../public/envol/errante.jpg';
+import autoPortrait1 from '../../src/assets/envol/autoportrait1.jpg';
+import autoPortrait2 from '../../src/assets/envol/autoportrait2.jpg';
+import envol1 from '../../src/assets/envol/envol1.jpg';
+import envol2 from '../../src/assets/envol/envol2.jpg';
+import errante from '../../src/assets/envol/errante.jpg';
 
 // esquisses
-import cleFemme from '../../public/esquisses/clefemme.jpg';
-import freeJazz from '../../public/esquisses/freejazz.jpg';
-import pasDeDeux from '../../public/esquisses/pasdedeux.jpg';
-import tribalPoursuite from '../../public/esquisses/tribalpoursuite.jpg';
+import cleFemme from '../../src/assets/esquisses/clefemme.jpg';
+import freeJazz from '../../src/assets/esquisses/freejazz.jpg';
+import pasDeDeux from '../../src/assets/esquisses/pasdedeux.jpg';
+import tribalPoursuite from '../../src/assets/esquisses/tribalpoursuite.jpg';
 
 // musique
-import violoncelliste1 from '../../public/musique/violoncelliste.jpg';
-import violoncelliste2 from '../../public/musique/violoncelliste2.jpg';
+import violoncelliste1 from '../../src/assets/musique/violoncelliste.jpg';
+import violoncelliste2 from '../../src/assets/musique/violoncelliste2.jpg';
 
 // tango passion
-import passion from '../../public/tango_passion/passion.jpg';
-import rougeTango from '../../public/tango_passion/rougetango.jpg';
-import tangoPassion from '../../public/tango_passion/tangopassion.jpg';
-import tanguez from '../../public/tango_passion/tanguez.jpg';
+import passion from '../../src/assets/tango_passion/passion.jpg';
+import rougeTango from '../../src/assets/tango_passion/rougetango.jpg';
+import tangoPassion from '../../src/assets/tango_passion/tangopassion.jpg';
+import tanguez from '../../src/assets/tango_passion/tanguez.jpg';
 
 const sections = [
   {
@@ -82,17 +82,16 @@ const sections = [
 export default function Galerie() {
   const [lightbox, setLightbox] = useState({
     isOpen: false,
-    images: [],
+    images: [] as string[],
     index: 0,
   });
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const openLightbox = (images: any, index: number) => {
+  const openLightbox = (images: string[], index: number) => {
     setLightbox({ isOpen: true, images, index });
   };
 
   const closeLightbox = () => {
-    setLightbox({ ...lightbox, isOpen: false });
+    setLightbox((prev) => ({ ...prev, isOpen: false }));
   };
 
   const nextImage = () => {
@@ -105,29 +104,40 @@ export default function Galerie() {
   const prevImage = () => {
     setLightbox((prev) => ({
       ...prev,
-      index:
-        (prev.index - 1 + prev.images.length) % prev.images.length,
+      index: (prev.index - 1 + prev.images.length) % prev.images.length,
     }));
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-500 via-red-500 to-yellow-400 p-6">
-      <h1 className="text-4xl font-extrabold text-white text-center mb-10 drop-shadow-lg">
+    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 py-10 px-6">
+      
+      <h1 className="text-4xl font-extrabold text-gray-800 text-center mb-10">
         Galerie Artistique
       </h1>
 
       {sections.map((section, idx) => (
-        <div key={idx} className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-4 border-l-4 border-white pl-3">
+        <div key={idx} className="mb-14 max-w-6xl mx-auto">
+          
+          <h2 className="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-pink-400 pl-4">
             {section.title}
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {/* MOBILE = colonne | DESKTOP = ligne scroll */}
+          <div className="flex flex-col md:flex-row gap-6 md:overflow-x-auto md:pb-2">
             {section.images.map((img, i) => (
               <div
                 key={i}
                 onClick={() => openLightbox(section.images, i)}
-                className="cursor-pointer rounded-2xl overflow-hidden shadow-lg transform hover:scale-105 transition duration-300 bg-white"
+                className="
+                  cursor-pointer
+                  flex-shrink-0
+                  w-full md:w-72
+                  rounded-2xl overflow-hidden
+                  bg-white/70 backdrop-blur-md
+                  shadow-md border border-white/40
+                  hover:shadow-xl hover:-translate-y-1
+                  transition
+                "
               >
                 <img
                   src={img}
@@ -142,17 +152,23 @@ export default function Galerie() {
 
       {/* LIGHTBOX */}
       {lightbox.isOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50">
+        <div
+          className="fixed inset-0 bg-black/90 flex items-center justify-center z-50"
+          onClick={closeLightbox}
+        >
           <button
+            className="absolute top-6 right-6 text-white text-3xl"
             onClick={closeLightbox}
-            className="absolute top-5 right-5 text-white text-3xl"
           >
             ✕
           </button>
 
           <button
-            onClick={prevImage}
-            className="absolute left-5 text-white text-4xl"
+            onClick={(e) => {
+              e.stopPropagation();
+              prevImage();
+            }}
+            className="absolute left-6 text-white text-4xl"
           >
             ‹
           </button>
@@ -160,12 +176,16 @@ export default function Galerie() {
           <img
             src={lightbox.images[lightbox.index]}
             alt="preview"
-            className="max-h-[80%] max-w-[90%] rounded-xl shadow-2xl"
+            className="max-h-[85%] max-w-[90%] rounded-xl shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
           />
 
           <button
-            onClick={nextImage}
-            className="absolute right-5 text-white text-4xl"
+            onClick={(e) => {
+              e.stopPropagation();
+              nextImage();
+            }}
+            className="absolute right-6 text-white text-4xl"
           >
             ›
           </button>

@@ -1,89 +1,16 @@
-import agenda from "../../public/agenda.jpg"
+import agenda from "../../src/assets/agenda.jpg";
+import {events} from "../data/events"
 
 export default function Agenda() {
-  const events = [
-    {
-      year: "2026",
-      items: [
-        {
-          date: "21 février - 20h",
-          title: "Frédéric Chopin",
-          place: "MJC Les Hauts de Belleville, Paris",
-        },
-      ],
-    },
-    {
-      year: "2024",
-      items: [
-        {
-          date: "16 octobre - 18h",
-          title: 'Concert-vernissage "ÉCLAT"',
-          place: "Au Bouffadou, Paris",
-        },
-      ],
-    },
-    {
-      year: "2022",
-      items: [
-        {
-          date: "8 avril - 16h",
-          title: '"Souffles de femmes"',
-          place: "CUM de Nice",
-        },
-        {
-          date: "Mars",
-          title: "Mairie de Nice",
-          place: "Nice",
-        },
-      ],
-    },
-    {
-      year: "2021",
-      items: [
-        {
-          date: "25 novembre - 19h",
-          title: "Concert",
-          place: "La Crémaillère, Paris",
-        },
-        {
-          date: "25 octobre",
-          title: "Art Expo Paris",
-          place: "Concert vernissage",
-        },
-      ],
-    },
-    {
-      year: "2020",
-      items: [
-        {
-          date: "11 avril",
-          title: "Concert",
-          place: "MAMAC Nice",
-        },
-        {
-          date: "7 mars",
-          title: '"Souffles de femmes"',
-          place: "Paris 20",
-        },
-      ],
-    },
-  ];
 
   return (
-    <section className="py-16 px-6 bg-gray-50">
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-        
-        {/* IMAGE */}
-        <div className="h-80 md:h-[500px]">
-          <img
-            src={agenda}
-            alt="Agenda artistique"
-            className="w-full h-full object-cover rounded-2xl shadow-md"
-          />
-        </div>
+    <section className="py-16 px-6 bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100">
+
+      {/* CONTENEUR */}
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-10">
 
         {/* TEXTE */}
-        <div>
+        <div className="md:w-1/2 order-1 md:order-1">
           <h2 className="text-3xl font-bold mb-8 text-gray-900 border-l-4 border-pink-400 pl-4">
             Agenda
           </h2>
@@ -101,15 +28,11 @@ export default function Agenda() {
                       key={i}
                       className="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition"
                     >
-                      <p className="text-sm text-gray-500">
-                        {event.date}
-                      </p>
+                      <p className="text-sm text-gray-500">{event.date}</p>
                       <p className="font-semibold text-gray-800">
                         {event.title}
                       </p>
-                      <p className="text-sm text-gray-600">
-                        {event.place}
-                      </p>
+                      <p className="text-sm text-gray-600">{event.place}</p>
                     </li>
                   ))}
                 </ul>
@@ -118,9 +41,16 @@ export default function Agenda() {
           </div>
         </div>
 
+        {/* IMAGE */}
+        <div className="md:w-1/2 order-2 md:order-2 flex justify-center">
+          <img
+            src={agenda}
+            alt="Agenda artistique"
+            className="w-full max-w-md h-[400px] md:h-[500px] object-cover rounded-2xl shadow-md"
+          />
+        </div>
+
       </div>
     </section>
   );
 }
-
-
