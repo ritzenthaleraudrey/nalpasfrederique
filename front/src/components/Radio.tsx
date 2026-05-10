@@ -5,7 +5,7 @@ type AudioItem = {
   file: string;
 };
 
-import balladeMusicale1 from "../assets/audio/20190304-ballademusicale-frederiquenalpas.mp3"
+import balladeMusicale1 from "../assets/audio/20190304-ballademusicale-frederiquenalpas1.mp3"
 import generation from '../assets/audio/generation_africa_-_25_05_16_frederique_nalpas.ogg'
 import passion from "../assets/audio/lesfruitsdemapassion22-08-2016.ogg"
 import jb from "../assets/audio/jb_2016-03-26.ogg"

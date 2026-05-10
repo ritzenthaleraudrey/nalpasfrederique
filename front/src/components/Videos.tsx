@@ -1,11 +1,11 @@
 import { useState } from "react";
-import Piazzolla from '../assets/videos/Astor Piazzolla.mp4'
+import Piazzolla from '../assets/videos/Astor Piazzolla1.mp4'
 import mairie from '../assets/videos/captation mairie.mp4'
 import frantz from '../assets/videos/Franz Liszt.mp4'
 import nalpas1 from '../assets/videos/Nalpas vidéo 1.mp4'
 import nalpas2 from '../assets/videos/Nalpas Vidéo 2.mp4'
 import nalpas3 from '../assets/videos/Nalpas video 3.mp4'
-import nice from '../assets/videos/PERFORMANCE NICE.mp4'
+import nice from '../assets/videos/PERFORMANCE NICE1.mp4'
 import piece from '../assets/videos/petite pièce nadia boulanger.mp4'
 import variations from '../assets/videos/variations lili boulanger.mp4'
 
