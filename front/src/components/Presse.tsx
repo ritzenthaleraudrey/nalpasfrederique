@@ -9,8 +9,10 @@ export default function Presse() {
         isolate
         overflow-hidden
         min-h-screen
-        py-16
-        px-6
+        py-12
+        md:py-16
+        px-4
+        sm:px-6
         bg-[radial-gradient(circle_at_top_left,#38bdf833,transparent_25%),radial-gradient(circle_at_bottom_right,#06b6d433,transparent_25%),linear-gradient(135deg,#0b1020_0%,#10224f_45%,#1d4ed8_100%)]
       "
     >
@@ -32,8 +34,10 @@ export default function Presse() {
             absolute
             top-[-120px]
             left-[-100px]
-            w-[420px]
-            h-[420px]
+            w-[260px]
+            h-[260px]
+            md:w-[420px]
+            md:h-[420px]
             rounded-full
             bg-sky-400/20
             blur-3xl
@@ -54,8 +58,10 @@ export default function Presse() {
             absolute
             bottom-[-140px]
             right-[-80px]
-            w-[380px]
-            h-[380px]
+            w-[240px]
+            h-[240px]
+            md:w-[380px]
+            md:h-[380px]
             rounded-full
             bg-cyan-300/20
             blur-3xl
@@ -74,13 +80,16 @@ export default function Presse() {
             absolute
             top-[40%]
             left-[35%]
-            w-[300px]
-            h-[300px]
+            w-[220px]
+            h-[220px]
+            md:w-[300px]
+            md:h-[300px]
             rounded-full
             bg-indigo-300/10
             blur-3xl
           "
         />
+
       </div>
 
       {/* CONTENT */}
@@ -91,7 +100,7 @@ export default function Presse() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-14"
+          className="text-center mb-10 md:mb-14"
         >
 
           <h1
@@ -118,145 +127,164 @@ export default function Presse() {
             "
           />
 
-          <p className="text-white/70 mt-5">
+          <p className="text-white/70 mt-5 text-sm md:text-base">
             Articles, publications et revues de presse.
           </p>
 
         </motion.div>
 
-        {/* COLONNES */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        {/* MOBILE = COLONNE / TABLET = 2 / DESKTOP = 3 */}
+        <div
+          className="
+            flex
+            flex-col
+            gap-5
 
-          {[0, 1, 2].map((column) => (
-            <div key={column} className="flex flex-col gap-8">
+            md:grid
+            md:grid-cols-2
 
-              {articles
-                .filter((_, index) => index % 3 === column)
-                .map((item, index) => (
-                  <motion.a
-                    key={index}
-                    href={item.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, y: 35 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: index * 0.08,
-                      duration: 0.6,
-                    }}
-                    whileHover={{
-                      y: -6,
-                      scale: 1.01,
-                    }}
-                    whileTap={{
-                      scale: 0.98,
-                    }}
-                    className="
-                      relative
-                      overflow-hidden
-                      group
-                      h-56
-                      border border-white/10
-                      shadow-2xl
-                      bg-gradient-to-br
-                      from-blue-950/80
-                      via-slate-800/70
-                      to-cyan-400/20
-                      backdrop-blur-sm
-                      flex
-                      flex-col
-                      items-center
-                      justify-center
-                      text-center
-                      p-8
-                    "
-                  >
+            xl:grid-cols-3
+            md:gap-8
+          "
+        >
 
-                    {/* GLOW */}
-                    <div
-                      className="
-                        absolute
-                        inset-0
-                        opacity-20
-                        bg-gradient-to-br
-                        from-cyan-400/20
-                        to-indigo-500/20
-                      "
-                    />
+          {articles.map((item, index) => (
+            <motion.a
+              key={index}
+              href={item.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{
+                opacity: 0,
+                y: 35,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                delay: index * 0.06,
+                duration: 0.6,
+              }}
+              whileHover={{
+                y: -6,
+                scale: 1.01,
+              }}
+              whileTap={{
+                scale: 0.98,
+              }}
+              className="
+                relative
+                overflow-hidden
+                group
+                min-h-[220px]
+                md:h-56
+                border
+                border-white/10
+                shadow-2xl
+                bg-gradient-to-br
+                from-blue-950/80
+                via-slate-800/70
+                to-cyan-400/20
+                backdrop-blur-sm
+                flex
+                flex-col
+                items-center
+                justify-center
+                text-center
+                p-6
+                md:p-8
+              "
+            >
 
-                    {/* LIGHT */}
-                    <motion.div
-                      animate={{
-                        x: ["-150%", "250%"],
-                      }}
-                      transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "linear",
-                        delay: index * 0.5,
-                      }}
-                      className="
-                        absolute
-                        inset-0
-                        opacity-10
-                        bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
-                      "
-                    />
+              {/* GLOW */}
+              <div
+                className="
+                  absolute
+                  inset-0
+                  opacity-20
+                  bg-gradient-to-br
+                  from-cyan-400/20
+                  to-indigo-500/20
+                "
+              />
 
-                    {/* CONTENT */}
-                    <div className="relative z-10">
+              {/* LIGHT */}
+              <motion.div
+                animate={{
+                  x: ["-150%", "250%"],
+                }}
+                transition={{
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: "linear",
+                  delay: index * 0.5,
+                }}
+                className="
+                  absolute
+                  inset-0
+                  opacity-10
+                  bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
+                "
+              />
 
-                      {/* ICON */}
-                      <motion.div
-                        whileHover={{
-                          rotate: 6,
-                          scale: 1.08,
-                        }}
-                        className="
-                          w-20
-                          h-20
-                          flex
-                          items-center
-                          justify-center
-                          rounded-full
-                          bg-gradient-to-br
-                          from-cyan-300
-                          to-indigo-500
-                          text-white
-                          text-3xl
-                          mb-6
-                          shadow-xl
-                          mx-auto
-                        "
-                      >
-                        📄
-                      </motion.div>
+              {/* CONTENT */}
+              <div className="relative z-10">
 
-                      {/* TITLE */}
-                      <p
-                        className="
-                          text-white
-                          text-lg
-                          font-bold
-                          leading-snug
-                          group-hover:text-cyan-200
-                          transition-colors
-                        "
-                      >
-                        {item.title}
-                      </p>
+                {/* ICON */}
+                <motion.div
+                  whileHover={{
+                    rotate: 6,
+                    scale: 1.08,
+                  }}
+                  className="
+                    w-16
+                    h-16
+                    md:w-20
+                    md:h-20
+                    flex
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-gradient-to-br
+                    from-cyan-300
+                    to-indigo-500
+                    text-white
+                    text-2xl
+                    md:text-3xl
+                    mb-5
+                    md:mb-6
+                    shadow-xl
+                    mx-auto
+                  "
+                >
+                  📄
+                </motion.div>
 
-                    </div>
+                {/* TITLE */}
+                <p
+                  className="
+                    text-white
+                    text-base
+                    md:text-lg
+                    font-bold
+                    leading-snug
+                    group-hover:text-cyan-200
+                    transition-colors
+                  "
+                >
+                  {item.title}
+                </p>
 
-                  </motion.a>
-                ))}
+              </div>
 
-            </div>
+            </motion.a>
           ))}
 
         </div>
 
       </div>
+
     </section>
   );
 }

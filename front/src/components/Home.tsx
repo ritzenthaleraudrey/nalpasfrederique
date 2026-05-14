@@ -46,7 +46,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative isolate text-white min-h-screen bg-black overflow-hidden">
+    <div className="relative isolate min-h-screen overflow-hidden bg-black text-white">
 
       {/* VIDEO BACKGROUND */}
       <video
@@ -56,10 +56,9 @@ export default function Home() {
         playsInline
         className="
           fixed
-          top-0
-          left-0
-          w-full
+          inset-0
           h-full
+          w-full
           object-cover
           z-0
         "
@@ -70,11 +69,11 @@ export default function Home() {
         />
       </video>
 
-      {/* OVERLAY TRÈS LÉGER */}
+      {/* OVERLAY */}
       <div className="fixed inset-0 bg-black/5 z-0" />
 
-      {/* LUMIÈRES */}
-      <div className="absolute inset-0 overflow-hidden z-0">
+      {/* HALOS */}
+      <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
 
         <motion.div
           animate={{
@@ -88,12 +87,14 @@ export default function Home() {
           }}
           className="
             absolute
-            w-[420px]
-            h-[420px]
+            -top-32
+            -left-32
+            h-[320px]
+            w-[320px]
+            md:h-[420px]
+            md:w-[420px]
             bg-blue-900/25
             blur-3xl
-            top-[-120px]
-            left-[-120px]
           "
         />
 
@@ -109,42 +110,24 @@ export default function Home() {
           }}
           className="
             absolute
-            w-[420px]
-            h-[420px]
-            bg-indigo-900/20
-            blur-3xl
-            bottom-[-120px]
-            right-[-120px]
-          "
-        />
-
-        <motion.div
-          animate={{
-            opacity: [0.08, 0.2, 0.08],
-          }}
-          transition={{
-            duration: 7,
-            repeat: Infinity,
-          }}
-          className="
-            absolute
-            top-[35%]
-            left-[30%]
-            w-[320px]
+            -bottom-32
+            -right-32
             h-[320px]
-            rounded-full
-            bg-sky-500/10
+            w-[320px]
+            md:h-[420px]
+            md:w-[420px]
+            bg-indigo-900/20
             blur-3xl
           "
         />
 
       </div>
 
-      {/* CONTENU */}
+      {/* CONTENT */}
       <div className="relative z-10">
 
         {/* HERO */}
-        <section className="mx-auto max-w-6xl pt-10 px-6">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-6 md:pt-10">
 
           <motion.div
             initial={{
@@ -161,16 +144,26 @@ export default function Home() {
             className="
               relative
               overflow-hidden
-              p-10
-              md:p-16
-              bg-white/5
               border
               border-white/10
+              bg-white/5
               shadow-2xl
+              p-5
+              sm:p-8
+              md:p-12
             "
           >
 
-            <div className="relative z-10 grid md:grid-cols-2 gap-10 items-center">
+            {/* HERO CONTENT */}
+            <div
+              className="
+                relative
+                z-10
+                flex
+                flex-col
+                gap-8
+              "
+            >
 
               {/* TEXTE */}
               <div>
@@ -188,11 +181,15 @@ export default function Home() {
                     delay: 0.3,
                   }}
                   className="
-                    text-6xl
+                    text-5xl
+                    sm:text-6xl
                     md:text-7xl
+                    lg:text-8xl
                     text-white
-                    mb-6
+                    mb-4
+                    md:mb-6
                     leading-[0.9]
+                    text-center
                     [font-family:'Luxurious_Script',cursive]
                     drop-shadow-[0_2px_20px_rgba(255,255,255,0.1)]
                   "
@@ -211,12 +208,16 @@ export default function Home() {
                     delay: 0.6,
                   }}
                   className="
-                    text-xl
+                    text-lg
+                    sm:text-xl
                     md:text-2xl
                     text-white/90
+                    text-center
                     font-['Instrument_Serif']
                     italic
                     leading-relaxed
+                    max-w-3xl
+                    mx-auto
                   "
                 >
                   Concerts, vidéos, presse…
@@ -235,18 +236,25 @@ export default function Home() {
                   transition={{
                     delay: 0.9,
                   }}
-                  className="mt-8"
+                  className="
+                    mt-6
+                    md:mt-8
+                    flex
+                    justify-center
+                  "
                 >
 
                   <Link
                     to="/agenda"
                     className="
                       inline-block
-                      px-6
+                      px-5
                       py-3
+                      md:px-6
                       bg-white/90
                       text-slate-900
-                      text-lg
+                      text-base
+                      md:text-lg
                       font-['Instrument_Serif']
                       italic
                       hover:scale-105
@@ -265,14 +273,19 @@ export default function Home() {
               {/* IMAGE */}
               <motion.div
                 animate={{
-                  y: [0, -15, 0],
+                  y: [0, -10, 0],
                 }}
                 transition={{
                   repeat: Infinity,
                   duration: 4,
                   ease: "easeInOut",
                 }}
-                className="relative"
+                className="
+                  relative
+                  w-full
+                  max-w-5xl
+                  mx-auto
+                "
               >
 
                 <img
@@ -280,7 +293,9 @@ export default function Home() {
                   alt="Concert live"
                   className="
                     w-full
-                    h-[350px]
+                    h-[320px]
+                    sm:h-[420px]
+                    md:h-[520px]
                     object-cover
                     shadow-2xl
                     border
@@ -307,9 +322,18 @@ export default function Home() {
         </section>
 
         {/* CARTES */}
-        <section className="mx-auto max-w-6xl mt-8 px-6 pb-16">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-6 md:mt-8 pb-14 md:pb-16">
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+          <div
+            className="
+              grid
+              grid-cols-1
+              sm:grid-cols-2
+              lg:grid-cols-3
+              gap-4
+              md:gap-5
+            "
+          >
 
             {cards.map((card, index) => (
               <motion.div
@@ -327,7 +351,7 @@ export default function Home() {
                     index * 0.1 + 0.4,
                 }}
                 whileHover={{
-                  scale: 1.04,
+                  scale: 1.03,
                   y: -4,
                 }}
                 whileTap={{
@@ -340,8 +364,13 @@ export default function Home() {
                   className={`
                     relative
                     overflow-hidden
-                    block
-                    p-8
+                    flex
+                    items-center
+                    justify-center
+                    min-h-[120px]
+                    md:min-h-[150px]
+                    p-6
+                    md:p-8
                     text-white
                     text-center
                     border
@@ -362,14 +391,15 @@ export default function Home() {
                     "
                   />
 
-                  {/* FILIGRANE */}
+                  {/* NOTE */}
                   <div
                     className="
                       absolute
-                      bottom-[-10px]
+                      bottom-[-12px]
                       right-2
                       text-white/5
-                      text-8xl
+                      text-7xl
+                      md:text-8xl
                       pointer-events-none
                     "
                   >
