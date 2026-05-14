@@ -1,41 +1,42 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 // baiser
-import baiser1 from '../../src/assets/baiser/baiser1.jpg';
-import baiser2 from '../../src/assets/baiser/baiser2.jpg';
-import flirt1 from '../../src/assets/baiser/flirt.jpg'
-import flirt2 from '../../src/assets/baiser/flirt-2.jpg';
-import fougueuse from '../../src/assets/baiser/Fougueuse.jpg';
-import sensuialite from '../../src/assets/baiser/sensualite1.jpg';
+import baiser1 from "../../src/assets/baiser/baiser1.jpg";
+import baiser2 from "../../src/assets/baiser/baiser2.jpg";
+import flirt1 from "../../src/assets/baiser/flirt.jpg";
+import flirt2 from "../../src/assets/baiser/flirt-2.jpg";
+import fougueuse from "../../src/assets/baiser/Fougueuse.jpg";
+import sensuialite from "../../src/assets/baiser/sensualite1.jpg";
 
 // amor
-import espace from '../../src/assets/amor/espace.jpg';
-import jamaisSansToi from '../../src/assets/amor/Jamais-sans-toi.jpg';
-import labas from '../../src/assets/amor/labas.jpg';
-import lorientale from '../../src/assets/amor/Lorientale.jpg';
+import espace from "../../src/assets/amor/espace.jpg";
+import jamaisSansToi from "../../src/assets/amor/Jamais-sans-toi.jpg";
+import labas from "../../src/assets/amor/labas.jpg";
+import lorientale from "../../src/assets/amor/Lorientale.jpg";
 
 // envol
-import autoPortrait1 from '../../src/assets/envol/autoportrait1.jpg';
-import autoPortrait2 from '../../src/assets/envol/autoportrait2.jpg';
-import envol1 from '../../src/assets/envol/envol1.jpg';
-import envol2 from '../../src/assets/envol/envol2.jpg';
-import errante from '../../src/assets/envol/errante.jpg';
+import autoPortrait1 from "../../src/assets/envol/autoportrait1.jpg";
+import autoPortrait2 from "../../src/assets/envol/autoportrait2.jpg";
+import envol1 from "../../src/assets/envol/envol1.jpg";
+import envol2 from "../../src/assets/envol/envol2.jpg";
+import errante from "../../src/assets/envol/errante.jpg";
 
 // esquisses
-import cleFemme from '../../src/assets/esquisses/clefemme.jpg';
-import freeJazz from '../../src/assets/esquisses/freejazz.jpg';
-import pasDeDeux from '../../src/assets/esquisses/pasdedeux.jpg';
-import tribalPoursuite from '../../src/assets/esquisses/tribalpoursuite.jpg';
+import cleFemme from "../../src/assets/esquisses/clefemme.jpg";
+import freeJazz from "../../src/assets/esquisses/freejazz.jpg";
+import pasDeDeux from "../../src/assets/esquisses/pasdedeux.jpg";
+import tribalPoursuite from "../../src/assets/esquisses/tribalpoursuite.jpg";
 
 // musique
-import violoncelliste1 from '../../src/assets/musique/violoncelliste.jpg';
-import violoncelliste2 from '../../src/assets/musique/violoncelliste2.jpg';
+import violoncelliste1 from "../../src/assets/musique/violoncelliste.jpg";
+import violoncelliste2 from "../../src/assets/musique/violoncelliste2.jpg";
 
 // tango passion
-import passion from '../../src/assets/tango_passion/passion.jpg';
-import rougeTango from '../../src/assets/tango_passion/rougetango.jpg';
-import tangoPassion from '../../src/assets/tango_passion/tangopassion.jpg';
-import tanguez from '../../src/assets/tango_passion/tanguez.jpg';
+import passion from "../../src/assets/tango_passion/passion.jpg";
+import rougeTango from "../../src/assets/tango_passion/rougetango.jpg";
+import tangoPassion from "../../src/assets/tango_passion/tangopassion.jpg";
+import tanguez from "../../src/assets/tango_passion/tanguez.jpg";
 
 const sections = [
   {
@@ -44,37 +45,53 @@ const sections = [
       cleFemme,
       freeJazz,
       pasDeDeux,
-      tribalPoursuite
+      tribalPoursuite,
     ],
   },
   {
     title: "Envole",
     images: [
-      autoPortrait1, autoPortrait2, envol1, envol2, errante
+      autoPortrait1,
+      autoPortrait2,
+      envol1,
+      envol2,
+      errante,
     ],
   },
   {
     title: "Baiser",
     images: [
-      baiser1, baiser2, flirt1, flirt2, sensuialite, fougueuse
+      baiser1,
+      baiser2,
+      flirt1,
+      flirt2,
+      sensuialite,
+      fougueuse,
     ],
   },
   {
     title: "Amor",
     images: [
-      espace, jamaisSansToi, labas, lorientale
+      espace,
+      jamaisSansToi,
+      labas,
+      lorientale,
     ],
   },
   {
     title: "Tango passion",
     images: [
-      tangoPassion, tanguez, rougeTango, passion
+      tangoPassion,
+      tanguez,
+      rougeTango,
+      passion,
     ],
   },
-   {
+  {
     title: "Musique",
     images: [
-      violoncelliste1, violoncelliste2
+      violoncelliste1,
+      violoncelliste2,
     ],
   },
 ];
@@ -86,111 +103,389 @@ export default function Galerie() {
     index: 0,
   });
 
-  const openLightbox = (images: string[], index: number) => {
-    setLightbox({ isOpen: true, images, index });
+  const openLightbox = (
+    images: string[],
+    index: number
+  ) => {
+    setLightbox({
+      isOpen: true,
+      images,
+      index,
+    });
   };
 
   const closeLightbox = () => {
-    setLightbox((prev) => ({ ...prev, isOpen: false }));
+    setLightbox((prev) => ({
+      ...prev,
+      isOpen: false,
+    }));
   };
 
   const nextImage = () => {
     setLightbox((prev) => ({
       ...prev,
-      index: (prev.index + 1) % prev.images.length,
+      index:
+        (prev.index + 1) % prev.images.length,
     }));
   };
 
   const prevImage = () => {
     setLightbox((prev) => ({
       ...prev,
-      index: (prev.index - 1 + prev.images.length) % prev.images.length,
+      index:
+        (prev.index - 1 + prev.images.length) %
+        prev.images.length,
     }));
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100 py-10 px-6">
-      
-      <h1 className="text-4xl font-extrabold text-gray-800 text-center mb-10">
-        Galerie Artistique
-      </h1>
+    <section
+      className="
+        relative
+        isolate
+        overflow-hidden
+        min-h-screen
+        py-16
+        px-6
+        bg-[radial-gradient(circle_at_top_left,#38bdf833,transparent_25%),radial-gradient(circle_at_bottom_right,#06b6d433,transparent_25%),linear-gradient(135deg,#0b1020_0%,#10224f_45%,#1d4ed8_100%)]
+      "
+    >
 
-      {sections.map((section, idx) => (
-        <div key={idx} className="mb-14 max-w-6xl mx-auto">
-          
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-pink-400 pl-4">
-            {section.title}
-          </h2>
+      {/* HALOS */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
 
-          {/* MOBILE = colonne | DESKTOP = ligne scroll */}
-          <div className="flex flex-col md:flex-row gap-6 md:overflow-x-auto md:pb-2">
-            {section.images.map((img, i) => (
-              <div
-                key={i}
-                onClick={() => openLightbox(section.images, i)}
-                className="
-                  cursor-pointer
-                  flex-shrink-0
-                  w-full md:w-72
-                  rounded-2xl overflow-hidden
-                  bg-white/70 backdrop-blur-md
-                  shadow-md border border-white/40
-                  hover:shadow-xl hover:-translate-y-1
-                  transition
-                "
-              >
-                <img
-                  src={img}
-                  alt={section.title}
-                  className="w-full h-64 object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+        <motion.div
+          animate={{
+            x: [0, 40, 0],
+            y: [0, -30, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="
+            absolute
+            top-[-120px]
+            left-[-100px]
+            w-[420px]
+            h-[420px]
+            rounded-full
+            bg-sky-400/20
+            blur-3xl
+          "
+        />
 
-      {/* LIGHTBOX */}
-      {lightbox.isOpen && (
-        <div
-          className="fixed inset-0 bg-black/90 flex items-center justify-center z-50"
-          onClick={closeLightbox}
+        <motion.div
+          animate={{
+            x: [0, -30, 0],
+            y: [0, 30, 0],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="
+            absolute
+            bottom-[-140px]
+            right-[-80px]
+            w-[380px]
+            h-[380px]
+            rounded-full
+            bg-cyan-300/20
+            blur-3xl
+          "
+        />
+
+        <motion.div
+          animate={{
+            opacity: [0.2, 0.5, 0.2],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+          }}
+          className="
+            absolute
+            top-[40%]
+            left-[35%]
+            w-[300px]
+            h-[300px]
+            rounded-full
+            bg-indigo-300/10
+            blur-3xl
+          "
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="relative z-10">
+
+        {/* TITLE */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
         >
-          <button
-            className="absolute top-6 right-6 text-white text-3xl"
-            onClick={closeLightbox}
-          >
-            ✕
-          </button>
 
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              prevImage();
-            }}
-            className="absolute left-6 text-white text-4xl"
+          <h1
+            className="
+              text-4xl
+              md:text-5xl
+              font-black
+              text-white
+              mb-4
+            "
           >
-            ‹
-          </button>
+            Galerie Artistique
+          </h1>
 
-          <img
-            src={lightbox.images[lightbox.index]}
-            alt="preview"
-            className="max-h-[85%] max-w-[90%] rounded-xl shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+          <div
+            className="
+              mx-auto
+              w-24
+              h-[3px]
+              bg-gradient-to-r
+              from-sky-400
+              via-cyan-300
+              to-indigo-400
+            "
           />
 
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              nextImage();
+        </motion.div>
+
+        {/* SECTIONS */}
+        {sections.map((section, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: idx * 0.08,
+              duration: 0.7,
             }}
-            className="absolute right-6 text-white text-4xl"
+            className="mb-16 max-w-7xl mx-auto"
           >
-            ›
-          </button>
-        </div>
-      )}
-    </div>
+
+            {/* SECTION TITLE */}
+            <div className="mb-7">
+
+              <h2
+                className="
+                  text-3xl
+                  font-black
+                  text-white
+                  mb-3
+                "
+              >
+                {section.title}
+              </h2>
+
+              <div
+                className="
+                  w-20
+                  h-[3px]
+                  bg-gradient-to-r
+                  from-cyan-300
+                  to-indigo-400
+                "
+              />
+
+            </div>
+
+            {/* SLIDER */}
+            <div
+              className="
+                flex
+                flex-col
+                md:flex-row
+                gap-6
+                md:overflow-x-auto
+                md:pb-4
+                scrollbar-thin
+                scrollbar-thumb-cyan-400/30
+              "
+            >
+
+              {section.images.map((img, i) => (
+                <motion.div
+                  key={i}
+                  whileHover={{
+                    y: -6,
+                    scale: 1.02,
+                  }}
+                  whileTap={{
+                    scale: 0.98,
+                  }}
+                  onClick={() =>
+                    openLightbox(
+                      section.images,
+                      i
+                    )
+                  }
+                  className="
+                    relative
+                    overflow-hidden
+                    cursor-pointer
+                    flex-shrink-0
+                    w-full
+                    md:w-72
+                    border border-white/10
+                    shadow-2xl
+                    bg-gradient-to-br
+                    from-blue-950/80
+                    via-slate-800/70
+                    to-cyan-400/20
+                    backdrop-blur-sm
+                  "
+                >
+
+                  {/* IMAGE */}
+                  <div className="relative overflow-hidden">
+
+                    <img
+                      src={img}
+                      alt={section.title}
+                      className="
+                        w-full
+                        h-72
+                        object-cover
+                        transition-transform
+                        duration-700
+                        hover:scale-105
+                      "
+                    />
+
+                    {/* OVERLAY */}
+                    <div
+                      className="
+                        absolute inset-0
+                        bg-gradient-to-t
+                        from-black/50
+                        via-transparent
+                        to-transparent
+                      "
+                    />
+
+                  </div>
+
+                </motion.div>
+              ))}
+
+            </div>
+          </motion.div>
+        ))}
+
+      </div>
+
+      {/* LIGHTBOX */}
+      <AnimatePresence>
+        {lightbox.isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="
+              fixed
+              inset-0
+              bg-black/90
+              backdrop-blur-sm
+              flex
+              items-center
+              justify-center
+              z-50
+            "
+            onClick={closeLightbox}
+          >
+
+            {/* CLOSE */}
+            <button
+              className="
+                absolute
+                top-6
+                right-6
+                text-white
+                text-4xl
+                z-50
+              "
+              onClick={closeLightbox}
+            >
+              ✕
+            </button>
+
+            {/* PREV */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                prevImage();
+              }}
+              className="
+                absolute
+                left-6
+                text-white
+                text-5xl
+                z-50
+              "
+            >
+              ‹
+            </button>
+
+            {/* IMAGE */}
+            <motion.img
+              key={lightbox.index}
+              initial={{
+                opacity: 0,
+                scale: 0.95,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+              }}
+              transition={{
+                duration: 0.3,
+              }}
+              src={
+                lightbox.images[
+                  lightbox.index
+                ]
+              }
+              alt="preview"
+              className="
+                max-h-[85%]
+                max-w-[90%]
+                shadow-2xl
+              "
+              onClick={(e) =>
+                e.stopPropagation()
+              }
+            />
+
+            {/* NEXT */}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                nextImage();
+              }}
+              className="
+                absolute
+                right-6
+                text-white
+                text-5xl
+                z-50
+              "
+            >
+              ›
+            </button>
+
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </section>
   );
 }

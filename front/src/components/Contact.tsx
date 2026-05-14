@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export default function Contact() {
   const contacts = [
     {
@@ -7,7 +9,7 @@ export default function Contact() {
       email: "nalpas@hotmail.com",
     },
     {
-      name: "Assitante : Isabelle Crémier",
+      name: "Assistante : Isabelle Crémier",
       phone: "+32478539777",
       displayPhone: "+32 4 78 53 97 77",
       email: "assitante.nalpas@gmail.com",
@@ -15,53 +17,272 @@ export default function Contact() {
   ];
 
   return (
-    <section className="min-h-screen pt-10 pb-16 px-6 bg-gradient-to-br from-pink-100 via-purple-100 to-orange-100">
-      <div className="max-w-4xl mx-auto w-full">
-        
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-10">
-          Contact
-        </h1>
+    <section
+      className="
+        relative
+        isolate
+        overflow-hidden
+        min-h-screen
+        py-16
+        px-6
+        bg-[radial-gradient(circle_at_top_left,#38bdf833,transparent_25%),radial-gradient(circle_at_bottom_right,#06b6d433,transparent_25%),linear-gradient(135deg,#0b1020_0%,#10224f_45%,#1d4ed8_100%)]
+      "
+    >
 
-        <div className="flex flex-wrap gap-6 justify-center">
+      {/* HALOS */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+
+        <motion.div
+          animate={{
+            x: [0, 40, 0],
+            y: [0, -30, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="
+            absolute
+            top-[-120px]
+            left-[-100px]
+            w-[420px]
+            h-[420px]
+            rounded-full
+            bg-sky-400/20
+            blur-3xl
+          "
+        />
+
+        <motion.div
+          animate={{
+            x: [0, -30, 0],
+            y: [0, 30, 0],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="
+            absolute
+            bottom-[-140px]
+            right-[-80px]
+            w-[380px]
+            h-[380px]
+            rounded-full
+            bg-cyan-300/20
+            blur-3xl
+          "
+        />
+
+        <motion.div
+          animate={{
+            opacity: [0.2, 0.5, 0.2],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+          }}
+          className="
+            absolute
+            top-[40%]
+            left-[35%]
+            w-[300px]
+            h-[300px]
+            rounded-full
+            bg-indigo-300/10
+            blur-3xl
+          "
+        />
+      </div>
+
+      {/* CONTENT */}
+      <div className="relative z-10 max-w-4xl mx-auto">
+
+        {/* TITLE */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-14"
+        >
+
+          <h1
+            className="
+              text-4xl
+              md:text-5xl
+              font-black
+              text-white
+              mb-4
+            "
+          >
+            Contact
+          </h1>
+
+          <div
+            className="
+              mx-auto
+              w-24
+              h-[3px]
+              bg-gradient-to-r
+              from-sky-400
+              via-cyan-300
+              to-indigo-400
+            "
+          />
+
+          <p className="text-white/70 mt-5">
+            Pour toute demande artistique, concert ou collaboration.
+          </p>
+
+        </motion.div>
+
+        {/* CONTACTS */}
+        <div className="flex flex-col gap-8 max-w-3xl mx-auto">
+
           {contacts.map((contact, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 35 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                delay: index * 0.15,
+                duration: 0.7,
+              }}
+              whileHover={{
+                y: -6,
+                scale: 1.01,
+              }}
               className="
-                w-full sm:w-[45%]
-                bg-white/70 backdrop-blur-md
-                rounded-2xl shadow-md p-8 text-center
-                hover:shadow-xl hover:-translate-y-1
-                transition
-                border border-white/40
+                relative
+                overflow-hidden
+                border border-white/10
+                shadow-2xl
+                bg-gradient-to-br
+                from-blue-950/80
+                via-slate-800/70
+                to-cyan-400/20
+                backdrop-blur-sm
+                p-8
               "
             >
-              <h2 className="text-lg font-semibold text-gray-800 mb-6">
-                {contact.name}
-              </h2>
 
-              {/* Téléphone */}
-              <a
-                href={`tel:${contact.phone}`}
-                className="flex items-center justify-center gap-3 mb-4 text-gray-700 hover:text-purple-600 transition"
-              >
-                <span className="text-xl bg-purple-100 text-purple-600 p-2 rounded-full">
-                  📞
-                </span>
-                <span>{contact.displayPhone}</span>
-              </a>
+              {/* GLOW */}
+              <motion.div
+                animate={{
+                  x: ["-150%", "250%"],
+                }}
+                transition={{
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: "linear",
+                  delay: index * 0.6,
+                }}
+                className="
+                  absolute
+                  inset-0
+                  opacity-10
+                  bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
+                "
+              />
 
-              {/* Email */}
-              <a
-                href={`mailto:${contact.email}`}
-                className="flex items-center justify-center gap-3 text-gray-700 hover:text-pink-500 transition"
-              >
-                <span className="text-xl bg-pink-100 text-pink-500 p-2 rounded-full">
-                  ✉️
-                </span>
-                <span>{contact.email}</span>
-              </a>
-            </div>
+              <div className="relative z-10 text-center">
+
+                {/* NAME */}
+                <h2
+                  className="
+                    text-2xl
+                    font-bold
+                    text-white
+                    mb-8
+                  "
+                >
+                  {contact.name}
+                </h2>
+
+                {/* PHONE */}
+                <motion.a
+                  whileHover={{
+                    scale: 1.02,
+                  }}
+                  href={`tel:${contact.phone}`}
+                  className="
+                    flex
+                    items-center
+                    justify-center
+                    gap-4
+                    mb-5
+                    text-slate-200
+                    hover:text-cyan-200
+                    transition
+                    p-4
+                    rounded-xl
+                    hover:bg-white/5
+                  "
+                >
+
+                  <span
+                    className="
+                      text-2xl
+                      bg-cyan-400/20
+                      text-cyan-200
+                      p-3
+                      rounded-full
+                    "
+                  >
+                    📞
+                  </span>
+
+                  <span className="text-lg font-medium">
+                    {contact.displayPhone}
+                  </span>
+
+                </motion.a>
+
+                {/* EMAIL */}
+                <motion.a
+                  whileHover={{
+                    scale: 1.02,
+                  }}
+                  href={`mailto:${contact.email}`}
+                  className="
+                    flex
+                    items-center
+                    justify-center
+                    gap-4
+                    text-slate-200
+                    hover:text-cyan-200
+                    transition
+                    p-4
+                    rounded-xl
+                    hover:bg-white/5
+                  "
+                >
+
+                  <span
+                    className="
+                      text-2xl
+                      bg-indigo-400/20
+                      text-indigo-200
+                      p-3
+                      rounded-full
+                    "
+                  >
+                    ✉️
+                  </span>
+
+                  <span className="text-lg font-medium">
+                    {contact.email}
+                  </span>
+
+                </motion.a>
+
+              </div>
+
+            </motion.div>
           ))}
+
         </div>
 
       </div>

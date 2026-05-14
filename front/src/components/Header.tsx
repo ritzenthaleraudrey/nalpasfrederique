@@ -1,81 +1,287 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
+  const links = [
+    { label: "Accueil", to: "/" },
+    { label: "Galerie", to: "/galerie" },
+    { label: "Vidéos", to: "/videos" },
+    { label: "Agenda", to: "/agenda" },
+    { label: "Bio", to: "/bio" },
+    { label: "Presse", to: "/presse" },
+    { label: "Radio / TV", to: "/radio" },
+    { label: "Liens", to: "/liens" },
+    { label: "Contact", to: "/contact" },
+  ];
+
   return (
-    <header className="relative flex items-center justify-between px-6 py-4 bg-white shadow-md z-40">
+    <header
+      className="
+        sticky
+        top-0
+        z-40
+        overflow-hidden
+        border-b
+        border-black/10
+        shadow-md
+        bg-white
+      "
+    >
 
-      {/* TITLE */}
-      <h1 className="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-blue-500 to-indigo-500">
-        <Link to="/" className="hover:opacity-80 transition">
-          Frédérique Nalpas
-        </Link>
-      </h1>
+      {/* LIGHT EFFECT */}
+      <div
+        className="
+          absolute inset-0
+          opacity-40
+          bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.12),transparent_35%)]
+        "
+      />
 
-      {/* BURGER (mobile only) */}
-      <button
-        className="md:hidden text-3xl"
-        onClick={() => setOpen(true)}
-      >
-        ☰
-      </button>
-
-      {/* DESKTOP MENU */}
-      <nav className="hidden md:flex gap-6 text-sm font-semibold">
-        <Link to="/">Accueil</Link>
-        <Link to="/galerie">Galerie</Link>
-        <Link to="/videos">Vidéos</Link>
-        <Link to="/agenda">Agenda</Link>
-        <Link to="/bio">Bio</Link>
-        <Link to="/presse">Presse</Link>
-        <Link to="/radio">Radio / TV</Link>
-        <Link to="/liens">Liens</Link>
-        <Link to="/contact">Contact</Link>
-      </nav>
-
-      {/* OVERLAY MOBILE */}
-      {open && (
-        <div
-          className="fixed inset-0 bg-black/40 z-40 md:hidden"
-          onClick={() => setOpen(false)}
-        />
-      )}
-
-      {/* SIDEBAR MOBILE */}
-      <nav
-        className={`
-          fixed top-0 right-0 h-full w-44 z-50
-          bg-gradient-to-b from-purple-600 via-pink-500 to-orange-400
-          text-white
-          px-3 py-4
-          flex flex-col items-center gap-2
-          transform transition-transform duration-300
-          md:hidden
-          ${open ? "translate-x-0" : "translate-x-full"}
-        `}
+      {/* CONTENT */}
+      <div
+        className="
+          relative z-10
+          flex
+          items-center
+          justify-between
+          px-6
+          py-4
+          max-w-7xl
+          mx-auto
+        "
       >
 
-        {/* CLOSE */}
-        <button
-          className="text-lg mb-2"
-          onClick={() => setOpen(false)}
+        {/* TITLE */}
+        <motion.h1
+          whileHover={{
+            scale: 1.02,
+          }}
+          className="
+            text-2xl
+            md:text-3xl
+            font-black
+            tracking-wide
+            text-transparent
+            bg-clip-text
+            bg-gradient-to-r
+            from-blue-500
+            via-pink-500
+            to-orange-400
+          "
         >
-          ✕
-        </button>
+          <Link
+            to="/"
+            className="hover:opacity-80 transition"
+          >
+            Frédérique Nalpas
+          </Link>
+        </motion.h1>
 
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/">Accueil</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/galerie">Galerie</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/videos">Vidéos</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/agenda">Agenda</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/bio">Bio</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/presse">Presse</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/radio">Radio / TV</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/liens">Liens</Link>
-        <Link className="text-sm font-semibold text-center w-full" onClick={() => setOpen(false)} to="/contact">Contact</Link>
+        {/* DESKTOP MENU */}
+        <nav
+          className="
+            hidden
+            md:flex
+            items-center
+            gap-6
+            text-sm
+            font-bold
+            text-black
+          "
+        >
 
-      </nav>
+          {links.map((link, index) => (
+            <motion.div
+              key={index}
+              whileHover={{
+                y: -2,
+              }}
+            >
+              <Link
+                to={link.to}
+                className="
+                  hover:text-pink-500
+                  transition
+                "
+              >
+                {link.label}
+              </Link>
+            </motion.div>
+          ))}
+
+        </nav>
+
+        {/* BURGER */}
+        <motion.button
+          whileTap={{
+            scale: 0.92,
+          }}
+          className="
+            md:hidden
+            text-black
+            text-3xl
+          "
+          onClick={() => setOpen(true)}
+        >
+          ☰
+        </motion.button>
+
+      </div>
+
+      {/* MOBILE OVERLAY */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="
+              fixed
+              inset-0
+              bg-black/60
+              backdrop-blur-sm
+              z-40
+              md:hidden
+            "
+            onClick={() => setOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* MOBILE MENU */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{
+              type: "spring",
+              damping: 25,
+              stiffness: 180,
+            }}
+            className="
+              fixed
+              top-0
+              right-0
+              h-full
+              w-72
+              z-50
+              overflow-hidden
+              shadow-2xl
+              border-l
+              border-black/10
+              bg-white
+              text-black
+              px-6
+              py-6
+              flex
+              flex-col
+            "
+          >
+
+            {/* COLOR EFFECT */}
+            <div
+              className="
+                absolute inset-0
+                opacity-30
+                bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.18),transparent_35%)]
+              "
+            />
+
+            <div className="relative z-10 flex flex-col h-full">
+
+              {/* TOP */}
+              <div className="flex items-center justify-between mb-10">
+
+                <h2
+                  className="
+                    text-xl
+                    font-black
+                    tracking-wide
+                    text-transparent
+                    bg-clip-text
+                    bg-gradient-to-r
+                    from-blue-500
+                    via-pink-500
+                    to-orange-400
+                  "
+                >
+                  Menu
+                </h2>
+
+                <motion.button
+                  whileHover={{
+                    rotate: 90,
+                  }}
+                  whileTap={{
+                    scale: 0.9,
+                  }}
+                  className="
+                    text-3xl
+                    leading-none
+                    text-black
+                  "
+                  onClick={() => setOpen(false)}
+                >
+                  ✕
+                </motion.button>
+
+              </div>
+
+              {/* LINKS */}
+              <div className="flex flex-col gap-3">
+
+                {links.map((link, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{
+                      opacity: 0,
+                      x: 20,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    transition={{
+                      delay: index * 0.05,
+                    }}
+                  >
+
+                    <Link
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="
+                        block
+                        w-full
+                        rounded-xl
+                        px-4
+                        py-3
+                        font-bold
+                        text-black
+                        hover:bg-pink-100
+                        hover:text-pink-600
+                        hover:translate-x-1
+                        transition
+                      "
+                    >
+                      {link.label}
+                    </Link>
+
+                  </motion.div>
+                ))}
+
+              </div>
+
+            </div>
+
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
     </header>
   );
 }

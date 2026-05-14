@@ -124,3 +124,12 @@
     border-right-color: var(--border);
   }
 }
+
+@keyframes shine {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(150%);
+  }
+}
