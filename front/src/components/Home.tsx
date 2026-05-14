@@ -160,13 +160,15 @@ export default function Home() {
                 relative
                 z-10
                 flex
-                flex-col
-                gap-8
+                flex-col-reverse
+                lg:flex-row
+                items-center
+                gap-10
               "
             >
 
               {/* TEXTE */}
-              <div>
+              <div className="flex-1 w-full">
 
                 <motion.h1
                   initial={{
@@ -181,15 +183,16 @@ export default function Home() {
                     delay: 0.3,
                   }}
                   className="
-                    text-5xl
-                    sm:text-6xl
-                    md:text-7xl
-                    lg:text-8xl
+                    text-3xl
+                    sm:text-4xl
+                    md:text-5xl
+                    lg:text-7xl
                     text-white
                     mb-4
                     md:mb-6
                     leading-[0.9]
                     text-center
+                    lg:text-left
                     [font-family:'Luxurious_Script',cursive]
                     drop-shadow-[0_2px_20px_rgba(255,255,255,0.1)]
                   "
@@ -213,11 +216,11 @@ export default function Home() {
                     md:text-2xl
                     text-white/90
                     text-center
+                    lg:text-left
                     font-['Instrument_Serif']
                     italic
                     leading-relaxed
-                    max-w-3xl
-                    mx-auto
+                    max-w-2xl
                   "
                 >
                   Concerts, vidéos, presse…
@@ -241,6 +244,7 @@ export default function Home() {
                     md:mt-8
                     flex
                     justify-center
+                    lg:justify-start
                   "
                 >
 
@@ -283,8 +287,8 @@ export default function Home() {
                 className="
                   relative
                   w-full
-                  max-w-5xl
-                  mx-auto
+                  lg:w-[42%]
+                  flex-shrink-0
                 "
               >
 
@@ -293,9 +297,9 @@ export default function Home() {
                   alt="Concert live"
                   className="
                     w-full
-                    h-[320px]
+                    h-[300px]
                     sm:h-[420px]
-                    md:h-[520px]
+                    lg:h-[560px]
                     object-cover
                     shadow-2xl
                     border
