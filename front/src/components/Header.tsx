@@ -24,26 +24,30 @@ export default function Header() {
         top-0
         z-40
         overflow-hidden
-        border-b
-        border-black/10
-        shadow-md
-        bg-white
+        border-b border-white/10
+        shadow-2xl
+        bg-gradient-to-r
+        from-blue-500
+        via-pink-500
+        to-orange-400
       "
     >
 
-      {/* LIGHT EFFECT */}
+      {/* GLOW */}
       <div
         className="
-          absolute inset-0
-          opacity-40
-          bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.12),transparent_35%)]
+          absolute
+          inset-0
+          opacity-20
+          bg-[radial-gradient(circle_at_top_left,white,transparent_35%)]
         "
       />
 
       {/* CONTENT */}
       <div
         className="
-          relative z-10
+          relative
+          z-10
           flex
           items-center
           justify-between
@@ -64,17 +68,13 @@ export default function Header() {
             md:text-3xl
             font-black
             tracking-wide
-            text-transparent
-            bg-clip-text
-            bg-gradient-to-r
-            from-blue-500
-            via-pink-500
-            to-orange-400
+            text-white
+            drop-shadow-lg
           "
         >
           <Link
             to="/"
-            className="hover:opacity-80 transition"
+            className="hover:opacity-90 transition"
           >
             Frédérique Nalpas
           </Link>
@@ -88,8 +88,8 @@ export default function Header() {
             items-center
             gap-6
             text-sm
-            font-bold
-            text-black
+            font-semibold
+            text-white
           "
         >
 
@@ -103,7 +103,7 @@ export default function Header() {
               <Link
                 to={link.to}
                 className="
-                  hover:text-pink-500
+                  hover:text-yellow-200
                   transition
                 "
               >
@@ -121,7 +121,7 @@ export default function Header() {
           }}
           className="
             md:hidden
-            text-black
+            text-white
             text-3xl
           "
           onClick={() => setOpen(true)}
@@ -131,7 +131,7 @@ export default function Header() {
 
       </div>
 
-      {/* MOBILE OVERLAY */}
+      {/* OVERLAY */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -153,11 +153,18 @@ export default function Header() {
 
       {/* MOBILE MENU */}
       <AnimatePresence>
+
         {open && (
           <motion.nav
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            initial={{
+              x: "100%",
+            }}
+            animate={{
+              x: 0,
+            }}
+            exit={{
+              x: "100%",
+            }}
             transition={{
               type: "spring",
               damping: 25,
@@ -183,12 +190,13 @@ export default function Header() {
             "
           >
 
-            {/* COLOR EFFECT */}
+            {/* LIGHT EFFECT */}
             <div
               className="
-                absolute inset-0
+                absolute
+                inset-0
                 opacity-30
-                bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.18),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.18),transparent_35%)]
+                bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.12),transparent_35%)]
               "
             />
 
@@ -280,6 +288,7 @@ export default function Header() {
 
           </motion.nav>
         )}
+
       </AnimatePresence>
 
     </header>

@@ -139,7 +139,7 @@ export default function Home() {
               overflow-hidden
               border
               border-white/10
-              bg-white/50
+              bg-white/35
               shadow-2xl
               p-5
               sm:p-8
@@ -404,14 +404,8 @@ export default function Home() {
 
                   {/* REFLET */}
                   <div
-                    className="
-                      absolute
-                      inset-0
-                      opacity-10
-                      bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent)]
-                      animate-[shine_5s_linear_infinite]
-                    "
-                  />
+  
+/>
 
                   {/* NOTE */}
                   <div

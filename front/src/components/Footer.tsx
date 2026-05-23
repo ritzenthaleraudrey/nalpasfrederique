@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-export default function Header() {
+export default function Footer() {
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -18,34 +18,35 @@ export default function Header() {
   ];
 
   return (
-    <header
+    <footer
       className="
-        sticky
-        top-0
-        z-40
+        relative
+        isolate
         overflow-hidden
-        border-b border-white/10
-        shadow-2xl
-        bg-gradient-to-r
-        from-blue-500
-        via-pink-500
-        to-orange-400
+        border-t
+        border-black/10
+        shadow-md
+        bg-white
+        z-999
       "
     >
 
-      {/* GLOW */}
+      {/* LIGHT EFFECT */}
       <div
         className="
-          absolute inset-0
-          opacity-20
-          bg-[radial-gradient(circle_at_top_left,white,transparent_35%)]
+          absolute
+          inset-0
+          z-0
+          opacity-30
+          bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.08),transparent_35%)]
         "
       />
 
       {/* CONTENT */}
       <div
         className="
-          relative z-10
+          relative
+          z-10
           flex
           items-center
           justify-between
@@ -56,7 +57,7 @@ export default function Header() {
         "
       >
 
-        {/* TITLE */}
+        {/* LOGO */}
         <motion.h1
           whileHover={{
             scale: 1.02,
@@ -65,20 +66,24 @@ export default function Header() {
             text-2xl
             md:text-3xl
             font-black
-            text-white
             tracking-wide
-            drop-shadow-lg
+            text-transparent
+            bg-clip-text
+            bg-gradient-to-r
+            from-blue-500
+            via-pink-500
+            to-orange-400
           "
         >
           <Link
             to="/"
-            className="hover:opacity-90 transition"
+            className="hover:opacity-80 transition"
           >
             Frédérique Nalpas
           </Link>
         </motion.h1>
 
-        {/* DESKTOP MENU */}
+        {/* MENU DESKTOP */}
         <nav
           className="
             hidden
@@ -86,8 +91,8 @@ export default function Header() {
             items-center
             gap-6
             text-sm
-            font-semibold
-            text-white
+            font-bold
+            text-black
           "
         >
 
@@ -101,8 +106,7 @@ export default function Header() {
               <Link
                 to={link.to}
                 className="
-                  relative
-                  hover:text-yellow-200
+                  hover:text-pink-500
                   transition
                 "
               >
@@ -120,9 +124,8 @@ export default function Header() {
           }}
           className="
             md:hidden
-            text-white
+            text-black
             text-3xl
-            drop-shadow-lg
           "
           onClick={() => setOpen(true)}
         >
@@ -131,17 +134,23 @@ export default function Header() {
 
       </div>
 
-      {/* MOBILE OVERLAY */}
+      {/* OVERLAY MOBILE */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+            }}
             className="
               fixed
               inset-0
-              bg-black/60
+              bg-black/50
               backdrop-blur-sm
               z-40
               md:hidden
@@ -151,13 +160,21 @@ export default function Header() {
         )}
       </AnimatePresence>
 
-      {/* MOBILE MENU */}
+      {/* MENU MOBILE */}
       <AnimatePresence>
+
         {open && (
+
           <motion.nav
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            initial={{
+              x: "100%",
+            }}
+            animate={{
+              x: 0,
+            }}
+            exit={{
+              x: "100%",
+            }}
             transition={{
               type: "spring",
               damping: 25,
@@ -170,40 +187,40 @@ export default function Header() {
               h-full
               w-72
               z-50
-              overflow-hidden
+              bg-white
+              border-l
+              border-black/10
               shadow-2xl
-              border-l border-white/10
-              bg-gradient-to-b
-              from-blue-500
-              via-pink-500
-              to-orange-400
-              text-white
               px-6
               py-6
-              flex
-              flex-col
             "
           >
 
-            {/* GLOW */}
+            {/* HALO MENU */}
             <div
               className="
-                absolute inset-0
-                opacity-20
-                bg-[radial-gradient(circle_at_top_left,white,transparent_35%)]
+                absolute
+                inset-0
+                opacity-30
+                bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(236,72,153,0.12),transparent_35%)]
               "
             />
 
-            <div className="relative z-10 flex flex-col h-full">
+            <div className="relative z-10">
 
               {/* TOP */}
-              <div className="flex items-center justify-between mb-10">
+              <div className="flex justify-between items-center mb-10">
 
                 <h2
                   className="
                     text-xl
                     font-black
-                    tracking-wide
+                    text-transparent
+                    bg-clip-text
+                    bg-gradient-to-r
+                    from-blue-500
+                    via-pink-500
+                    to-orange-400
                   "
                 >
                   Menu
@@ -216,21 +233,22 @@ export default function Header() {
                   whileTap={{
                     scale: 0.9,
                   }}
+                  onClick={() => setOpen(false)}
                   className="
                     text-3xl
-                    leading-none
+                    text-black
                   "
-                  onClick={() => setOpen(false)}
                 >
                   ✕
                 </motion.button>
 
               </div>
 
-              {/* LINKS */}
+              {/* LIENS */}
               <div className="flex flex-col gap-3">
 
                 {links.map((link, index) => (
+
                   <motion.div
                     key={index}
                     initial={{
@@ -248,16 +266,18 @@ export default function Header() {
 
                     <Link
                       to={link.to}
-                      onClick={() => setOpen(false)}
+                      onClick={() =>
+                        setOpen(false)
+                      }
                       className="
                         block
-                        w-full
                         rounded-xl
                         px-4
                         py-3
-                        font-semibold
-                        text-white
-                        hover:bg-white/10
+                        font-bold
+                        text-black
+                        hover:bg-pink-100
+                        hover:text-pink-600
                         hover:translate-x-1
                         transition
                       "
@@ -266,6 +286,7 @@ export default function Header() {
                     </Link>
 
                   </motion.div>
+
                 ))}
 
               </div>
@@ -273,9 +294,11 @@ export default function Header() {
             </div>
 
           </motion.nav>
+
         )}
+
       </AnimatePresence>
 
-    </header>
+    </footer>
   );
 }
