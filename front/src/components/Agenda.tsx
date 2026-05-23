@@ -113,7 +113,7 @@ export default function Agenda() {
             <h2
               className="
                 text-4xl
-                md:text-5xl
+                md:text-3xl
                 font-black
                 text-white
                 mb-4

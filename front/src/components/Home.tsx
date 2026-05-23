@@ -4,13 +4,6 @@ import { motion } from "framer-motion";
 import bgVideo from "../assets/videos/rounded.mp4";
 import frederique from "../assets/Frederique_Nalpas.jpg";
 
-/*
-AJOUTE ÇA DANS TON index.css :
-
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Luxurious+Script&display=swap');
-
-*/
-
 export default function Home() {
   const cards = [
     {
@@ -146,7 +139,7 @@ export default function Home() {
               overflow-hidden
               border
               border-white/10
-              bg-white/5
+              bg-white/50
               shadow-2xl
               p-5
               sm:p-8
@@ -223,54 +216,79 @@ export default function Home() {
                     max-w-2xl
                   "
                 >
-                  Concerts, vidéos, presse…
-                  tout au même endroit.
+                  Avec ces sons et lumières au piano et ses expositions, Frédérique, nous touche ...
                 </motion.p>
 
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: 20,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  transition={{
-                    delay: 0.9,
-                  }}
-                  className="
-                    mt-6
-                    md:mt-8
-                    flex
-                    justify-center
-                    lg:justify-start
-                  "
-                >
+  initial={{
+    opacity: 0,
+    y: 20,
+  }}
+  animate={{
+    opacity: 1,
+    y: 0,
+  }}
+  transition={{
+    delay: 0.9,
+  }}
+  className="
+    mt-6
+    md:mt-8
+    flex
+    flex-col
+    items-center
+    lg:items-start
+    gap-4
+  "
+>
 
-                  <Link
-                    to="/agenda"
-                    className="
-                      inline-block
-                      px-5
-                      py-3
-                      md:px-6
-                      bg-white/90
-                      text-slate-900
-                      text-base
-                      md:text-lg
-                      font-['Instrument_Serif']
-                      italic
-                      hover:scale-105
-                      hover:bg-white
-                      transition
-                      shadow-xl
-                    "
-                  >
-                    Voir les événements
-                  </Link>
+  <Link
+    to="/agenda"
+    className="
+      inline-block
+      px-5
+      py-3
+      md:px-6
+      bg-white/90
+      text-slate-900
+      text-base
+      md:text-lg
+      font-['Instrument_Serif']
+      italic
+      hover:scale-105
+      hover:bg-white
+      transition
+      shadow-xl
+    "
+  >
+    Voir les événements
+  </Link>
 
-                </motion.div>
+  <a
+    href="https://frednalpas.livegalerie.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+      inline-block
+      px-5
+      py-3
+      md:px-6
+      bg-white/90
+      text-slate-900
+      text-base
+      md:text-lg
+      font-['Instrument_Serif']
+      italic
+      hover:scale-105
+      hover:bg-white
+      transition
+      shadow-xl
+    "
+  >
+    Live galerie
+  </a>
+
+</motion.div>
 
               </div>
 
@@ -297,9 +315,9 @@ export default function Home() {
                   alt="Concert live"
                   className="
                     w-full
-                    h-[300px]
-                    sm:h-[420px]
-                    lg:h-[560px]
+                    h-[200px]
+                    sm:h-[320px]
+                    lg:h-[460px]
                     object-cover
                     shadow-2xl
                     border

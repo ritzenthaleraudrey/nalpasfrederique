@@ -32,6 +32,11 @@ export default function Liens() {
       to: "https://www.amazon.fr/frederique-nalpas/s?k=frederique+nalpas",
       color: "from-purple-500 to-pink-500",
     },
+    {
+      title: "Wikipedia",
+      to: "https://fr.wikipedia.org/wiki/Fr%C3%A9d%C3%A9rique_Nalpas",
+      color: "from-orange-400 to-pink-500",
+    },
   ];
 
   return (
@@ -129,7 +134,7 @@ export default function Liens() {
           <h1
             className="
               text-4xl
-              md:text-5xl
+              md:text-3xl
               font-black
               text-white
               mb-4

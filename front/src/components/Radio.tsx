@@ -100,10 +100,10 @@ function RadioCard() {
 }
 
 const radio: AudioItem[] = [
-  { title: "Ballade Musicale 1", file: balladeMusicale1 },
-  { title: "Génération africa", file: generation },
-  { title: "Les fruits de ma passion", file: passion },
-  { title: "JB", file: jb },
+  { title: "Ballade Musicale, radio IDFM, région Paris Ile de France", file: balladeMusicale1 },
+  { title: "La grande Matinale de Génération africa, Paris", file: generation },
+  { title: "Fruits de ma passion, Radio Belge", file: passion },
+  { title: "Emission Jazzbox, radio Aligre", file: jb },
 ];
 
 export default function Radio() {
@@ -405,7 +405,7 @@ export default function Radio() {
           <h1
             className="
               text-4xl
-              md:text-5xl
+              md:text-3xl
               font-black
               text-white
               mb-4
@@ -429,113 +429,251 @@ export default function Radio() {
         </motion.div>
 
         {/* PLAYER */}
+<motion.div
+  initial={{ opacity: 0, y: 35 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.7 }}
+  whileHover={{
+    y: -4,
+  }}
+  className="
+    relative
+    overflow-hidden
+    rounded-xl
+    border border-white/10
+    shadow-2xl
+    bg-gradient-to-br
+    from-blue-950/80
+    via-slate-800/70
+    to-cyan-400/20
+    backdrop-blur-sm
+    p-6
+  "
+>
+
+  {/* GLOW */}
+  <div
+    className="
+      absolute
+      inset-0
+      opacity-20
+      bg-gradient-to-br
+      from-cyan-400/10
+      via-transparent
+      to-indigo-400/20
+    "
+  />
+
+  {/* FILIGRANE */}
+  <div
+    className="
+      absolute
+      bottom-[-30px]
+      right-[-10px]
+      text-[220px]
+      text-white/5
+      font-black
+      pointer-events-none
+    "
+  >
+    ♫
+  </div>
+
+  <div className="relative z-10">
+
+    {/* TOP */}
+    <div className="flex items-center gap-5 mb-8">
+
+      {/* COVER */}
+      <motion.div
+        animate={{
+          rotate: isPlaying
+            ? [0,360]
+            : 0
+        }}
+        transition={{
+          duration:10,
+          repeat:isPlaying
+            ? Infinity
+            : 0,
+          ease:"linear"
+        }}
+        className="
+          w-24
+          h-24
+          rounded-full
+          flex
+          items-center
+          justify-center
+          bg-gradient-to-br
+          from-cyan-400
+          to-indigo-500
+          shadow-xl
+          text-4xl
+          border-4
+          border-white/10
+          flex-shrink-0
+        "
+      >
+        🎵
+      </motion.div>
+
+      {/* INFOS */}
+      <div className="flex-1">
+
+        <p
+          className="
+            text-cyan-200
+            text-sm
+            uppercase
+            tracking-[0.2em]
+            mb-2
+          "
+        >
+          Lecture en cours
+        </p>
+
+        <h3
+          className="
+            text-white
+            text-xl
+            font-bold
+            leading-tight
+          "
+        >
+          {currentAudio.title}
+        </h3>
+
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          animate={{
+            opacity:isPlaying
+            ? [0.5,1,0.5]
+            : 1
+          }}
+          transition={{
+            duration:1.5,
+            repeat:Infinity
+          }}
+          className="
+            flex
+            gap-1
+            mt-4
+          "
+        >
+          {[...Array(5)].map((_,i)=>(
+            <motion.div
+              key={i}
+              animate={{
+                height:isPlaying
+                ? [8,18,8]
+                : 8
+              }}
+              transition={{
+                duration:0.7,
+                repeat:Infinity,
+                delay:i*0.1
+              }}
+              className="
+                w-1
+                rounded-full
+                bg-cyan-300
+              "
+            />
+          ))}
+        </motion.div>
+
+      </div>
+
+    </div>
+
+    <audio
+      ref={audioRef}
+      src={currentAudio.file}
+    />
+
+    {/* CONTROLES */}
+    <div className="flex items-center gap-5">
+
+      <motion.button
+        whileHover={{
+          scale:1.08
+        }}
+        whileTap={{
+          scale:0.95
+        }}
+        onClick={togglePlay}
+        className="
+          w-16
+          h-16
+          rounded-full
+          bg-gradient-to-br
+          from-cyan-400
+          to-indigo-500
+          flex
+          items-center
+          justify-center
+          text-2xl
+          shadow-xl
+        "
+      >
+        {isPlaying
+          ? "⏸"
+          : "▶"}
+      </motion.button>
+
+      {/* PROGRESS */}
+      <div
+        onClick={handleSeek}
+        className="
+          flex-1
+          h-4
+          bg-white/10
+          rounded-full
+          overflow-hidden
+          cursor-pointer
+        "
+      >
+
+        <motion.div
+          animate={{
+            width:`${progress}%`
+          }}
           className="
             relative
-            overflow-hidden
-            border border-white/10
-            shadow-2xl
-            bg-gradient-to-br
-            from-blue-950/80
-            via-slate-800/70
-            to-cyan-400/20
-            backdrop-blur-sm
-            p-8
+            h-full
+            bg-gradient-to-r
+            from-cyan-300
+            via-sky-400
+            to-indigo-400
           "
         >
 
-          {/* FILIGRANE PLAYER */}
-          <div
+          <motion.div
+            animate={{
+              x:["-100%","100%"]
+            }}
+            transition={{
+              duration:2,
+              repeat:Infinity,
+              ease:"linear"
+            }}
             className="
               absolute
-              right-[-20px]
-              bottom-[-30px]
-              text-[180px]
-              text-white/5
-              font-black
-              pointer-events-none
+              inset-0
+              opacity-40
+              bg-[linear-gradient(120deg,transparent,white,transparent)]
             "
-          >
-            ♫
-          </div>
-
-          <p
-            className="
-              relative z-10
-              text-center
-              font-bold
-              text-white
-              text-xl
-              mb-6
-            "
-          >
-            {currentAudio.title}
-          </p>
-
-          <audio
-            ref={audioRef}
-            src={currentAudio.file}
           />
 
-          <div className="relative z-10 flex items-center gap-5">
-
-            {/* BTN */}
-            <motion.button
-              whileHover={{
-                scale: 1.08,
-              }}
-              whileTap={{
-                scale: 0.95,
-              }}
-              onClick={togglePlay}
-              className="
-                w-14
-                h-14
-                flex
-                items-center
-                justify-center
-                rounded-full
-                bg-cyan-400
-                text-black
-                text-2xl
-                shadow-xl
-              "
-            >
-              {isPlaying ? "⏸" : "▶"}
-            </motion.button>
-
-            {/* PROGRESS */}
-            <div
-              className="
-                flex-1
-                h-3
-                bg-white/10
-                rounded-full
-                cursor-pointer
-                overflow-hidden
-              "
-              onClick={handleSeek}
-            >
-
-              <motion.div
-                className="
-                  h-full
-                  bg-gradient-to-r
-                  from-cyan-300
-                  to-sky-400
-                "
-                animate={{
-                  width: `${progress}%`,
-                }}
-              />
-
-            </div>
-
-          </div>
         </motion.div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</motion.div>
 
         {/* PLAYLIST */}
         <motion.div
@@ -576,53 +714,172 @@ export default function Radio() {
           </div>
 
           {radio.map((item, index) => (
-            <motion.div
-              key={index}
-              whileHover={{
-                x: 4,
-              }}
-              onClick={() => selectAudio(index)}
-              className={`
-                relative z-10
-                p-4
-                rounded-xl
-                cursor-pointer
-                transition
-                flex
-                justify-between
-                items-center
-                mb-2
-                border border-transparent
+  <motion.div
+    key={index}
+    whileHover={{
+      x: 6,
+      scale: 1.01,
+    }}
+    whileTap={{
+      scale: 0.98,
+    }}
+    onClick={() => selectAudio(index)}
+    className={`
+      relative
+      overflow-hidden
+      p-4
+      rounded-xl
+      cursor-pointer
+      transition-all
+      flex
+      items-center
+      gap-4
+      mb-3
+      border
 
-                ${
-                  index === currentIndex
-                    ? "bg-cyan-400/20 border-cyan-300/20 text-white"
-                    : "hover:bg-white/5 text-slate-200"
-                }
-              `}
-            >
+      ${
+        index === currentIndex
+          ? `
+            border-cyan-300/30
+            bg-gradient-to-r
+            from-cyan-400/20
+            via-sky-400/10
+            to-indigo-400/20
+            shadow-lg
+          `
+          : `
+            border-transparent
+            hover:bg-white/5
+          `
+      }
+    `}
+  >
 
-              <span className="font-medium">
-                {item.title}
-              </span>
+    {/* lumière */}
+    {index === currentIndex && (
+      <motion.div
+        animate={{
+          x:["-100%","200%"]
+        }}
+        transition={{
+          duration:3,
+          repeat:Infinity,
+          ease:"linear"
+        }}
+        className="
+          absolute
+          inset-0
+          opacity-10
+          bg-[linear-gradient(120deg,transparent,white,transparent)]
+        "
+      />
+    )}
 
-              {index === currentIndex &&
-                isPlaying && (
-                  <motion.span
-                    animate={{
-                      opacity: [0.5, 1, 0.5],
-                    }}
-                    transition={{
-                      duration: 1.5,
-                      repeat: Infinity,
-                    }}
-                  >
-                    🎵
-                  </motion.span>
-                )}
+    {/* RADIO ICON */}
+    <motion.div
+      animate={
+        index === currentIndex && isPlaying
+          ? {
+              rotate:[-5,5,-5]
+            }
+          : {}
+      }
+      transition={{
+        duration:1,
+        repeat:Infinity
+      }}
+      className={`
+        w-12
+        h-12
+        flex
+        items-center
+        justify-center
+        rounded-full
+        flex-shrink-0
+        text-xl
 
-            </motion.div>
-          ))}
+        ${
+          index===currentIndex
+          ? "bg-cyan-400 text-black"
+          : "bg-white/10"
+        }
+      `}
+    >
+      🎙️
+    </motion.div>
+
+    {/* TITRE */}
+    <div className="flex-1">
+
+      <p
+        className={`
+          font-medium
+          leading-snug
+          transition
+
+          ${
+            index===currentIndex
+            ? "text-white"
+            : "text-slate-200"
+          }
+        `}
+      >
+        {item.title}
+      </p>
+
+      {index===currentIndex && (
+        <div className="flex items-center gap-2 mt-2">
+
+          <motion.div
+            animate={{
+              opacity:[0.5,1,0.5]
+            }}
+            transition={{
+              duration:1.2,
+              repeat:Infinity
+            }}
+            className="
+              px-2
+              py-1
+              rounded-full
+              bg-red-500/20
+              text-red-300
+              text-[10px]
+              font-bold
+              tracking-wider
+            "
+          >
+            ● ON AIR
+          </motion.div>
+
+        </div>
+      )}
+
+    </div>
+
+    {/* NOTE */}
+    {index === currentIndex &&
+      isPlaying && (
+        <motion.div
+          animate={{
+            scale:[1,1.2,1],
+            rotate:[0,10,0]
+          }}
+          transition={{
+            duration:1.5,
+            repeat:Infinity
+          }}
+          className="
+            text-cyan-300
+            text-xl
+          "
+        >
+          🎵
+        </motion.div>
+      )}
+
+  </motion.div>
+))}
 
         </motion.div>
 

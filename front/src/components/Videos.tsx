@@ -5,7 +5,6 @@ import Piazzolla from "../assets/videos/Astor Piazzolla1.mp4";
 import mairie from "../assets/videos/captation mairie.mp4";
 import frantz from "../assets/videos/Franz Liszt.mp4";
 import nalpas1 from "../assets/videos/Nalpas vidéo 1.mp4";
-import nalpas2 from "../assets/videos/Nalpas Vidéo 2.mp4";
 import nalpas3 from "../assets/videos/Nalpas video 3.mp4";
 import nice from "../assets/videos/PERFORMANCE NICE1.mp4";
 import piece from "../assets/videos/petite pièce nadia boulanger.mp4";
@@ -14,6 +13,7 @@ import variations from "../assets/videos/variations lili boulanger.mp4";
 type VideoType = {
   title: string;
   src: string;
+  isYoutube?: boolean;
 };
 
 export default function Videos() {
@@ -22,40 +22,66 @@ export default function Videos() {
 
   const videos: VideoType[] = [
     {
-      title: "Saint Louis en l'Ile, Piazzolla",
-      src: Piazzolla,
+      title: "C'est l'amour, Astor Piazzolla",
+      src: "https://www.youtube.com/embed/vwReGEncZUE",
+      isYoutube: true,
     },
     {
-      title: "Captation Mairie",
-      src: mairie,
+      title: "2 talents ! Piano painting",
+      src: "https://www.youtube.com/embed/watch?v=VLxeHpuFvuM",
+      isYoutube: true,
     },
     {
-      title: "Franz Liszt",
+      title: "Les jeux d'eau à la Villa d'Est, Franz Liszt",
       src: frantz,
     },
     {
-      title: "Frédérique Nalpas Vidéo 1",
-      src: nalpas1,
-    },
-    {
-      title: "Frédérique Nalpas Vidéo 2",
-      src: nalpas2,
-    },
-    {
-      title: "Frédérique Nalpas Vidéo 3",
-      src: nalpas3,
+      title: "Saint Louis en l'Isle, Piazzolla",
+      src: Piazzolla,
     },
     {
       title: "Performance Nice",
       src: nice,
     },
     {
-      title: "Petite pièce Nadia Boulanger",
-      src: piece,
+      title: "Scène ouverte 28 juin",
+      src: "https://www.youtube.com/embed/watch?v=ioyctSEYbLI",
+      isYoutube: true,
+    },
+    {
+      title: "Performance Mairie Paris 7",
+      src: mairie,
     },
     {
       title: "Variations Lili Boulanger",
       src: variations,
+    },
+    {
+      title: "Petite pièce N°3, Nadia Boulanger",
+      src: piece,
+    },
+    {
+      title: "D'un vieux jardin",
+      src: "https://www.youtube.com/embed/watch?v=MI0HRzbDLL0",
+      isYoutube: true,
+    },
+    {
+      title: "Baisers",
+      src: "https://www.youtube.com/embed/watch?v=ka-2WHBkYHA",
+      isYoutube: true,
+    },
+    {
+      title: "Frédérique Nalpas Vidéo 1",
+      src: nalpas1,
+    },
+    {
+      title: "Frédérique Nalpas Vidéo 3",
+      src: nalpas3,
+    },
+    {
+      title: "Feministival",
+      src: "https://www.youtube.com/embed/watch?v=QizmbphJ5uQ",
+      isYoutube: true,
     },
   ];
 
@@ -73,7 +99,6 @@ export default function Videos() {
         bg-[radial-gradient(circle_at_top_left,#38bdf822,transparent_25%),radial-gradient(circle_at_bottom_right,#06b6d422,transparent_25%),linear-gradient(135deg,#0b1020_0%,#10224f_45%,#1d4ed8_100%)]
       "
     >
-
       {/* HALOS */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
 
@@ -130,22 +155,9 @@ export default function Videos() {
       <div className="relative z-10 max-w-7xl mx-auto">
 
         {/* TITLE */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-10 md:mb-14"
-        >
+        <div className="text-center mb-10">
 
-          <h1
-            className="
-              text-4xl
-              md:text-5xl
-              font-black
-              text-white
-              mb-4
-            "
-          >
+          <h1 className="text-4xl md:text-3xl font-black text-white mb-4">
             Vidéos
           </h1>
 
@@ -161,13 +173,13 @@ export default function Videos() {
             "
           />
 
-          <p className="text-white/70 mt-5 text-sm md:text-base">
-            Concerts, performances et captations artistiques.
+          <p className="text-white/70 mt-5">
+            Concerts, performances et captations artistiques
           </p>
 
-        </motion.div>
+        </div>
 
-        {/* RESPONSIVE LAYOUT */}
+        {/* VIDEOS */}
         <div
           className="
             flex
@@ -195,76 +207,75 @@ export default function Videos() {
               }}
               transition={{
                 delay: index * 0.06,
-                duration: 0.6,
               }}
               whileHover={{
                 y: -6,
-                scale: 1.01,
               }}
-              className="
-                group
-                relative
-                cursor-pointer
-              "
               onClick={() =>
                 setActiveVideo(video)
               }
+              className="
+                group
+                cursor-pointer
+              "
             >
 
               <div
                 className="
-                  overflow-hidden
-                  border
-                  border-white/10
-                  shadow-2xl
-                  bg-gradient-to-br
-                  from-blue-950/70
-                  via-slate-800/60
-                  to-cyan-500/20
-                  h-full
-                  flex
-                  flex-col
-                "
+  overflow-hidden
+  border
+  border-white/10
+  shadow-xl
+  bg-gradient-to-br
+  from-blue-950/70
+  via-slate-800/60
+  to-cyan-500/20
+"
               >
 
-                {/* VIDEO */}
-                <div className="relative overflow-hidden">
+                {/* PREVIEW */}
+                <div className="relative">
 
-                  <video
-                    src={video.src}
-                    className="
-                      w-full
-                      h-[240px]
-                      sm:h-[260px]
-                      md:h-[300px]
-                      object-cover
-                      transition-transform
-                      duration-700
-                      group-hover:scale-105
-                    "
-                    muted
-                  />
+                  {video.isYoutube ? (
+
+                    <iframe
+                      src={video.src}
+                      title={video.title}
+                      className="
+                        w-full
+                        h-[180px]
+sm:h-[200px]
+md:h-[220px]
+                        pointer-events-none
+                      "
+                      allowFullScreen
+                    />
+
+                  ) : (
+
+                    <video
+                      src={video.src}
+                      className="
+                        w-full
+                        h-[180px]
+sm:h-[200px]
+md:h-[220px]
+                        object-cover
+                        transition-transform
+                        duration-700
+                        group-hover:scale-105
+                      "
+                      muted
+                    />
+
+                  )}
 
                   {/* OVERLAY */}
                   <div
                     className="
                       absolute
                       inset-0
-                      bg-gradient-to-t
-                      from-black/70
-                      via-black/10
-                      to-transparent
-                    "
-                  />
-
-                  {/* PLAY BUTTON */}
-                  <motion.div
-                    whileHover={{
-                      scale: 1.08,
-                    }}
-                    className="
-                      absolute
-                      inset-0
+                      bg-black/20
                       flex
                       items-center
                       justify-center
@@ -273,52 +284,39 @@ export default function Videos() {
 
                     <div
                       className="
-                        w-14
-                        h-14
-                        md:w-16
-                        md:h-16
-                        flex
-                        items-center
-                        justify-center
-                        rounded-full
-                        bg-white/90
-                        text-black
-                        text-xl
-                        md:text-2xl
-                        shadow-2xl
-                      "
+  w-12
+  h-12
+  md:w-14
+  md:h-14
+  rounded-full
+  bg-white/90
+  flex
+  items-center
+  justify-center
+  text-black
+  text-lg
+  shadow-lg
+"
                     >
                       ▶
                     </div>
 
-                  </motion.div>
+                  </div>
 
                 </div>
 
                 {/* TITLE */}
-                <div
-                  className="
-                    p-4
-                    md:p-5
-                    min-h-[95px]
-                    md:min-h-[110px]
-                    flex
-                    items-center
-                    justify-center
-                    text-center
-                  "
-                >
+                <div className="p-3 md:p-4 text-center">
 
                   <p
-                    className="
-                      text-white
-                      font-semibold
-                      text-base
-                      md:text-lg
-                      group-hover:text-cyan-200
-                      transition-colors
-                    "
-                  >
+  className="
+    text-white
+    font-semibold
+    text-sm
+    md:text-base
+    leading-snug
+  "
+>
                     {video.title}
                   </p>
 
@@ -337,104 +335,98 @@ export default function Videos() {
       <AnimatePresence>
 
         {activeVideo && (
+
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+            }}
+            onClick={() =>
+              setActiveVideo(null)
+            }
             className="
               fixed
               inset-0
               bg-black/90
-              backdrop-blur-sm
               flex
               items-center
               justify-center
-              z-50
               p-4
-              md:p-6
+              z-50
             "
-            onClick={() =>
-              setActiveVideo(null)
-            }
           >
 
-            {/* CLOSE */}
-            <motion.button
-              whileHover={{
-                scale: 1.1,
-              }}
+            <button
+              onClick={() =>
+                setActiveVideo(null)
+              }
               className="
                 absolute
                 top-4
                 right-4
-                md:top-6
-                md:right-6
                 text-white
-                text-3xl
-                md:text-4xl
-                z-50
+                text-4xl
               "
-              onClick={() =>
-                setActiveVideo(null)
-              }
             >
               ✕
-            </motion.button>
+            </button>
 
-            {/* MODAL */}
-            <motion.div
-              initial={{
-                scale: 0.92,
-                opacity: 0,
-              }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-              }}
-              exit={{
-                scale: 0.92,
-                opacity: 0,
-              }}
-              transition={{
-                duration: 0.3,
-              }}
-              className="w-full max-w-5xl"
+            <div
+              className="
+                w-full
+                max-w-5xl
+              "
               onClick={(e) =>
                 e.stopPropagation()
               }
             >
 
-              <video
-                src={activeVideo.src}
-                controls
-                autoPlay
-                className="
-                  w-full
-                  max-h-[75vh]
-                  object-contain
-                  shadow-2xl
-                  border
-                  border-white/10
-                "
-              />
+              {activeVideo.isYoutube ? (
 
-              <p
-                className="
-                  text-white
-                  text-center
-                  mt-4
-                  md:mt-5
-                  text-base
-                  md:text-lg
-                  font-medium
-                "
-              >
+                <iframe
+                  src={`${activeVideo.src}?autoplay=1`}
+                  title={activeVideo.title}
+                  className="
+                    w-full
+                    h-[300px]
+                    md:h-[650px]
+                    border
+                    border-white/10
+                  "
+                  allow="
+                    autoplay;
+                    fullscreen
+                  "
+                  allowFullScreen
+                />
+
+              ) : (
+
+                <video
+                  src={activeVideo.src}
+                  controls
+                  autoPlay
+                  className="
+                    w-full
+                    max-h-[75vh]
+                  "
+                />
+
+              )}
+
+              <p className="text-white text-center mt-5">
                 {activeVideo.title}
               </p>
 
-            </motion.div>
+            </div>
 
           </motion.div>
+
         )}
 
       </AnimatePresence>

@@ -91,6 +91,125 @@ export default function Presse() {
         />
 
       </div>
+      {/* PIANOS FILIGRANES */}
+<div
+  className="
+    absolute
+    inset-0
+    overflow-hidden
+    pointer-events-none
+    z-0
+  "
+>
+
+  {[
+    {
+      top: "15%",
+      left: "10%",
+      rotate: -25,
+      scale: "scale-50 md:scale-75",
+      opacity: "opacity-[0.03]",
+      duration: 18,
+    },
+    {
+      top: "50%",
+      left: "50%",
+      rotate: -15,
+      scale: "scale-75 md:scale-100",
+      opacity: "opacity-[0.06]",
+      duration: 12,
+    },
+    {
+      top: "82%",
+      left: "75%",
+      rotate: 20,
+      scale: "scale-50 md:scale-75",
+      opacity: "opacity-[0.04]",
+      duration: 15,
+    },
+  ].map((piano, index) => (
+
+    <motion.div
+      key={index}
+      animate={{
+        y: [0, -10, 0],
+        rotate: [
+          piano.rotate,
+          piano.rotate + 2,
+          piano.rotate,
+        ],
+      }}
+      transition={{
+        duration: piano.duration,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+      style={{
+        top: piano.top,
+        left: piano.left,
+      }}
+      className={`
+        absolute
+        ${piano.scale}
+        ${piano.opacity}
+      `}
+    >
+
+      <div className="relative flex">
+
+        {/* TOUCHES BLANCHES */}
+        {[...Array(16)].map((_, i) => (
+          <div
+            key={i}
+            className="
+              w-10
+              md:w-14
+              h-[220px]
+              md:h-[320px]
+              bg-white
+              border-r
+              border-black/10
+            "
+          />
+        ))}
+
+        {/* TOUCHES NOIRES */}
+        <div className="absolute inset-0">
+
+          {[
+            1,2,
+            4,5,6,
+            8,9,
+            11,12,13
+          ].map((key, i) => (
+
+            <div
+              key={i}
+              className="
+                absolute
+                top-0
+                w-6
+                md:w-8
+                h-[120px]
+                md:h-[170px]
+                bg-black
+              "
+              style={{
+                left: `${key * 40 - 12}px`,
+              }}
+            />
+
+          ))}
+
+        </div>
+
+      </div>
+
+    </motion.div>
+
+  ))}
+
+</div>
 
       {/* CONTENT */}
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -106,7 +225,7 @@ export default function Presse() {
           <h1
             className="
               text-4xl
-              md:text-5xl
+              md:text-3xl
               font-black
               text-white
               mb-4
@@ -174,27 +293,25 @@ export default function Presse() {
                 scale: 0.98,
               }}
               className="
-                relative
-                overflow-hidden
-                group
-                min-h-[220px]
-                md:h-56
-                border
-                border-white/10
-                shadow-2xl
-                bg-gradient-to-br
-                from-blue-950/80
-                via-slate-800/70
-                to-cyan-400/20
-                backdrop-blur-sm
-                flex
-                flex-col
-                items-center
-                justify-center
-                text-center
-                p-6
-                md:p-8
-              "
+  relative
+  overflow-hidden
+  group
+  min-h-[140px]
+  md:min-h-[170px]
+  border border-white/10
+  shadow-xl
+  bg-gradient-to-br
+  from-blue-950/80
+  via-slate-800/70
+  to-cyan-400/20
+  backdrop-blur-sm
+  flex
+  flex-col
+  items-center
+  justify-center
+  text-center
+  p-4
+"
             >
 
               {/* GLOW */}
@@ -238,25 +355,23 @@ export default function Presse() {
                     scale: 1.08,
                   }}
                   className="
-                    w-16
-                    h-16
-                    md:w-20
-                    md:h-20
-                    flex
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-gradient-to-br
-                    from-cyan-300
-                    to-indigo-500
-                    text-white
-                    text-2xl
-                    md:text-3xl
-                    mb-5
-                    md:mb-6
-                    shadow-xl
-                    mx-auto
-                  "
+  w-12
+  h-12
+  md:w-14
+  md:h-14
+  flex
+  items-center
+  justify-center
+  rounded-full
+  bg-gradient-to-br
+  from-cyan-300
+  to-indigo-500
+  text-white
+  text-xl
+  mb-3
+  shadow-lg
+  mx-auto
+"
                 >
                   📄
                 </motion.div>
@@ -264,14 +379,12 @@ export default function Presse() {
                 {/* TITLE */}
                 <p
                   className="
-                    text-white
-                    text-base
-                    md:text-lg
-                    font-bold
-                    leading-snug
-                    group-hover:text-cyan-200
-                    transition-colors
-                  "
+  text-white
+  text-sm
+  md:text-base
+  font-semibold
+  leading-snug
+"
                 >
                   {item.title}
                 </p>

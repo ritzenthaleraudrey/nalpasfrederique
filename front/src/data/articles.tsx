@@ -38,12 +38,28 @@ export const articles = [
       file: genreClimat,
     },
     {
-      title: "Jardin et maison",
+      title: "Pratique des arts",
+      file: pratiqueArts,
+    },
+    {
+      title: "TGV mag",
+      file: tvgmag,
+    },
+    {
+      title: "La terrase",
+      file: terrasse,
+    },
+    {
+      title: "Maison et jardin",
       file: maisonJardin,
     },
     {
-      title: "Pratique des arts",
-      file: pratiqueArts,
+      title: "Le figaro",
+      file: figaro,
+    },
+    {
+      title: "Rhmag",
+      file: rhmag,
     },
     {
       title: "Gazette en Yvelines",
@@ -79,17 +95,11 @@ export const articles = [
       title: "L'ardennais",
       file: ardennais,
     },{
-      title: "La terrase",
-      file: terrasse,
-    },{
       title: "La vie",
       file: lavie,
     },{
       title: "Le dauphine",
       file: dauphine,
-    },{
-      title: "Le figaro",
-      file: figaro,
     },{
       title: "Le parisien",
       file: parisien,
@@ -125,16 +135,10 @@ export const articles = [
       title: "Le sud ouest",
       file: pressesud,
     },{
-      title: "Rhmag",
-      file: rhmag,
-    },{
       title: "Ess Savoy",
       file: savoy,
     },{
       title: "Semaine IDF",
       file: semaine,
-    },{
-      title: "TGV mag",
-      file: tvgmag,
     },
   ];

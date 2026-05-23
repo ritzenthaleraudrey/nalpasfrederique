@@ -9,10 +9,10 @@ export default function Contact() {
       email: "nalpas@hotmail.com",
     },
     {
-      name: "Assistante : Isabelle Crémier",
+      name: "Assistante : Isabelle Crémer",
       phone: "+32478539777",
       displayPhone: "+32 4 78 53 97 77",
-      email: "assitante.nalpas@gmail.com",
+      email: "assistante.fnalpas@gmail.com",
     },
   ];
 
@@ -111,7 +111,7 @@ export default function Contact() {
           <h1
             className="
               text-4xl
-              md:text-5xl
+              md:text-3xl
               font-black
               text-white
               mb-4

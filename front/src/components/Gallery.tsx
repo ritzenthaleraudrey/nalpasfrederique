@@ -49,7 +49,14 @@ const sections = [
     ],
   },
   {
-    title: "Envole",
+    title: "Musique",
+    images: [
+      violoncelliste1,
+      violoncelliste2,
+    ],
+  },
+  {
+    title: "Envol",
     images: [
       autoPortrait1,
       autoPortrait2,
@@ -87,13 +94,7 @@ const sections = [
       passion,
     ],
   },
-  {
-    title: "Musique",
-    images: [
-      violoncelliste1,
-      violoncelliste2,
-    ],
-  },
+  
 ];
 
 export default function Galerie() {
@@ -233,7 +234,7 @@ export default function Galerie() {
           <h1
             className="
               text-4xl
-              md:text-5xl
+              md:text-3xl
               font-black
               text-white
               mb-4

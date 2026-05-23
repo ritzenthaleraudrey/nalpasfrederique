@@ -130,7 +130,7 @@ export default function Bio() {
               <h1
                 className="
                   text-4xl
-                  md:text-5xl
+                  md:text-4xl
                   font-black
                   text-white
                   mb-4
@@ -167,9 +167,9 @@ export default function Bio() {
                 "
               >
                 La pianiste et peintre parisienne{" "}
-                <span className="font-bold text-cyan-300">
-                  Frédérique Nalpas
-                </span>{" "}
+                <span className="font-bold text-cyan-300 text-xl md:text-1xl lg:text-2xl">
+  Frédérique Nalpas
+</span>{" "}
                 renouvelle sur scène le concert classique en public.
                 Pianiste et peintre, elle rêvait dès son plus jeune âge
                 de devenir pianiste… et elle le deviendra.

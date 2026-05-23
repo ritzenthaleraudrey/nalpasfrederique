@@ -3,30 +3,36 @@
       year: "2026",
       items: [
         {
-          date: "23 au 25 octobre",
-          title: "Exposition",
-          place: "Chesea Town Hall, Londre",
-        },
-      ],
-    },
-    {
-      year: "2026",
-      items: [
-        {
           date: "28 mai",
           title: "Film vidéo",
           place: "Regard du Cygne, Paris 20ème",
         },
-      ],
-    },
-    {
-      year: "2026",
-      items: [
+        {
+          date: "23 au 25 octobre",
+          title: "Exposition",
+          place: "Chelsea Town Hall, Londres",
+        },
         {
           date: "21 février - 20h",
           title: "Frédéric Chopin",
           place: "MJC Les Hauts de Belleville, Paris",
         },
+      ],
+    },
+     {
+      year: "2025",
+      items: [
+        {
+          date: "2 mars à 20h",
+          title: "Frédérique Chopin",
+          place: "MJC Les hauts de Belleville, Paris",
+        },
+        {
+          date: "6 avril à 20h",
+          title: "Franz Liszt",
+          place: "MJC Les hauts de Belleville, Paris",
+        },
+        
       ],
     },
     {
@@ -36,6 +42,16 @@
           date: "16 octobre - 18h",
           title: 'Concert-vernissage "ÉCLAT"',
           place: "Au Bouffadou, Paris",
+        },
+      ],
+    },
+     {
+      year: "2023",
+      items: [
+        {
+          date: "18 décembre à 20h",
+          title: "Aram Khatchatourian",
+          place: "MJC Les hauts de Belleville, Paris",
         },
       ],
     },
