@@ -216,7 +216,7 @@ export default function Home() {
                     max-w-2xl
                   "
                 >
-                  Avec ces sons et lumières au piano et ses expositions, Frédérique, nous touche ...
+                  Avec ses sons et lumières au piano et ses expositions, Frédérique, nous touche ...
                 </motion.p>
 
                 <motion.div
