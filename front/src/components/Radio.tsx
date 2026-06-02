@@ -141,7 +141,7 @@ const radio: AudioItem[] = [
     logo: logoPassion,
   },
   {
-    title: "Radio Aligne, émission Jazz Box, Paris, France",
+    title: "Radio Aligre, émission Jazz Box, Paris, France",
     file: jb,
     logo: logoAligre,
   },
