@@ -98,6 +98,7 @@ export default function Bio() {
             from-blue-950/80
             via-slate-800/70
             to-cyan-400/20
+            rounded-3xl
             backdrop-blur-sm
             p-8
             md:p-12
@@ -118,14 +119,15 @@ export default function Bio() {
               absolute
               inset-0
               opacity-10
+              rounded-3xl
               bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
             "
           />
 
-          <div className="relative z-10">
+          <div className="relative z-10 rounded-3xl">
 
             {/* TITLE */}
-            <div className="text-center mb-10">
+            <div className="text-center mb-10 rounded-3xl">
 
               <h1
                 className="

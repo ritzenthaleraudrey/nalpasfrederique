@@ -141,6 +141,7 @@ export default function Home() {
               border-white/10
               bg-white/35
               shadow-2xl
+              rounded-2xl
               p-5
               sm:p-8
               md:p-12
@@ -250,7 +251,7 @@ export default function Home() {
       py-3
       md:px-6
       bg-white/90
-      text-slate-900
+      text-blue-800
       text-base
       md:text-lg
       font-['Instrument_Serif']
@@ -259,6 +260,7 @@ export default function Home() {
       hover:bg-white
       transition
       shadow-xl
+      rounded-1xl
     "
   >
     Voir les événements
@@ -274,7 +276,7 @@ export default function Home() {
       py-3
       md:px-6
       bg-white/90
-      text-slate-900
+      text-blue-800
       text-base
       md:text-lg
       font-['Instrument_Serif']
@@ -283,6 +285,7 @@ export default function Home() {
       hover:bg-white
       transition
       shadow-xl
+      rounded-1xl
     "
   >
     Live galerie
@@ -347,15 +350,14 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-6 md:mt-8 pb-14 md:pb-16">
 
           <div
-            className="
-              grid
-              grid-cols-1
-              sm:grid-cols-2
-              lg:grid-cols-3
-              gap-4
-              md:gap-5
-            "
-          >
+  className="
+    flex
+    flex-wrap
+    justify-center
+    gap-4
+    md:gap-5
+  "
+>
 
             {cards.map((card, index) => (
               <motion.div
@@ -384,22 +386,28 @@ export default function Home() {
                 <Link
                   to={card.to}
                   className={`
-                    relative
-                    overflow-hidden
-                    flex
-                    items-center
-                    justify-center
-                    min-h-[120px]
-                    md:min-h-[150px]
-                    p-6
-                    md:p-8
-                    text-white
-                    text-center
-                    border
-                    border-white/10
-                    shadow-2xl
-                    bg-gradient-to-br ${card.gradient}
-                  `}
+  relative
+  overflow-hidden
+  flex
+  items-center
+  justify-center
+
+  w-[220px]
+  md:w-[260px]
+
+  h-[100px]
+  md:h-[120px]
+
+  text-white
+  text-center
+
+  rounded-3xl
+  border
+  border-white/10
+  shadow-2xl
+
+  bg-gradient-to-br ${card.gradient}
+`}
                 >
 
                   {/* REFLET */}

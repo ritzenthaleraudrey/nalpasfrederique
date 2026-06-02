@@ -108,7 +108,7 @@ export default function Presse() {
       left: "10%",
       rotate: -25,
       scale: "scale-50 md:scale-75",
-      opacity: "opacity-[0.03]",
+      opacity: "opacity-[0.12]",
       duration: 18,
     },
     {
@@ -116,7 +116,7 @@ export default function Presse() {
       left: "50%",
       rotate: -15,
       scale: "scale-75 md:scale-100",
-      opacity: "opacity-[0.06]",
+      opacity: "opacity-[0.20]",
       duration: 12,
     },
     {
@@ -124,7 +124,7 @@ export default function Presse() {
       left: "75%",
       rotate: 20,
       scale: "scale-50 md:scale-75",
-      opacity: "opacity-[0.04]",
+      opacity: "opacity-[0.15]",
       duration: 15,
     },
   ].map((piano, index) => (
@@ -300,6 +300,7 @@ export default function Presse() {
   md:min-h-[170px]
   border border-white/10
   shadow-xl
+  rounded-3xl
   bg-gradient-to-br
   from-blue-950/80
   via-slate-800/70

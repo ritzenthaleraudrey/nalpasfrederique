@@ -28,7 +28,7 @@ export default function Videos() {
     },
     {
       title: "2 talents ! Piano painting",
-      src: "https://www.youtube.com/embed/watch?v=VLxeHpuFvuM",
+      src: "https://www.youtube.com/embed/VLxeHpuFvuM",
       isYoutube: true,
     },
     {
@@ -45,7 +45,7 @@ export default function Videos() {
     },
     {
       title: "Scène ouverte 28 juin",
-      src: "https://www.youtube.com/embed/watch?v=ioyctSEYbLI",
+      src: "https://www.youtube.com/embed/ioyctSEYbLI",
       isYoutube: true,
     },
     {
@@ -53,34 +53,34 @@ export default function Videos() {
       src: mairie,
     },
     {
-      title: "Variations Lili Boulanger",
+      title: "Petit pièce Nadia Boulanger n°3",
       src: variations,
     },
     {
-      title: "Petite pièce N°3, Nadia Boulanger",
+      title: "Variation Lili Boulanger",
       src: piece,
     },
     {
       title: "D'un vieux jardin",
-      src: "https://www.youtube.com/embed/watch?v=MI0HRzbDLL0",
+      src: "https://www.youtube.com/embed/MI0HRzbDLL0",
       isYoutube: true,
     },
     {
       title: "Baisers",
-      src: "https://www.youtube.com/embed/watch?v=ka-2WHBkYHA",
+      src: "https://www.youtube.com/embed/ka-2WHBkYHA",
       isYoutube: true,
     },
     {
-      title: "Frédérique Nalpas Vidéo 1",
+      title: "Variation n°6 Lili Boulanger",
       src: nalpas1,
     },
     {
-      title: "Frédérique Nalpas Vidéo 3",
+      title: "Petit pièce n°2 Nadia Boulanger",
       src: nalpas3,
     },
     {
       title: "Feministival",
-      src: "https://www.youtube.com/embed/watch?v=QizmbphJ5uQ",
+      src: "https://www.youtube.com/embed/QizmbphJ5uQ",
       isYoutube: true,
     },
   ];

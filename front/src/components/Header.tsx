@@ -22,7 +22,7 @@ export default function Header() {
       className="
         sticky
         top-0
-        z-40
+        z-30
         overflow-hidden
         border-b border-white/10
         shadow-2xl

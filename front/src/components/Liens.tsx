@@ -189,6 +189,7 @@ export default function Liens() {
                 group
                 p-8
                 border border-white/10
+                rounded-3xl
                 shadow-2xl
                 bg-gradient-to-br
                 from-blue-950/80

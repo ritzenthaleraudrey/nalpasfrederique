@@ -92,7 +92,7 @@ export default function Footer() {
             gap-6
             text-sm
             font-bold
-            text-black
+            text-blue-800
           "
         >
 
@@ -124,7 +124,7 @@ export default function Footer() {
           }}
           className="
             md:hidden
-            text-black
+            text-blue-800
             text-3xl
           "
           onClick={() => setOpen(true)}
@@ -236,7 +236,7 @@ export default function Footer() {
                   onClick={() => setOpen(false)}
                   className="
                     text-3xl
-                    text-black
+                    text-blue-800
                   "
                 >
                   ✕
@@ -275,7 +275,7 @@ export default function Footer() {
                         px-4
                         py-3
                         font-bold
-                        text-black
+                        text-blue-800
                         hover:bg-pink-100
                         hover:text-pink-600
                         hover:translate-x-1

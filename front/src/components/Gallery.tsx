@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // baiser
@@ -103,6 +103,18 @@ export default function Galerie() {
     images: [] as string[],
     index: 0,
   });
+
+  useEffect(() => {
+  if (lightbox.isOpen) {
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "";
+  }
+
+  return () => {
+    document.body.style.overflow = "";
+  };
+}, [lightbox.isOpen]);
 
   const openLightbox = (
     images: string[],
@@ -396,7 +408,8 @@ export default function Galerie() {
               flex
               items-center
               justify-center
-              z-50
+              z-[9999]
+              translate-y-[36px]
             "
             onClick={closeLightbox}
           >
@@ -435,36 +448,34 @@ export default function Galerie() {
 
             {/* IMAGE */}
             <motion.img
-              key={lightbox.index}
-              initial={{
-                opacity: 0,
-                scale: 0.95,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-              }}
-              transition={{
-                duration: 0.3,
-              }}
-              src={
-                lightbox.images[
-                  lightbox.index
-                ]
-              }
-              alt="preview"
-              className="
-                max-h-[85%]
-                max-w-[90%]
-                shadow-2xl
-              "
-              onClick={(e) =>
-                e.stopPropagation()
-              }
-            />
+  key={lightbox.index}
+  initial={{
+    opacity: 0,
+    scale: 0.95,
+  }}
+  animate={{
+    opacity: 1,
+    scale: 1,
+  }}
+  exit={{
+    opacity: 0,
+  }}
+  transition={{
+    duration: 0.3,
+  }}
+  src={lightbox.images[lightbox.index]}
+  alt="preview"
+  className="
+    block
+    h-auto
+    w-auto
+    max-h-[80vh]
+    max-w-[80vw]
+    object-contain
+    shadow-2xl
+  "
+  onClick={(e) => e.stopPropagation()}
+/>
 
             {/* NEXT */}
             <button
@@ -477,7 +488,8 @@ export default function Galerie() {
                 right-6
                 text-white
                 text-5xl
-                z-50
+                z-[99999]
+
               "
             >
               ›

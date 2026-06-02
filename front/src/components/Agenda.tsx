@@ -152,11 +152,17 @@ export default function Agenda() {
                 {/* YEAR */}
                 <h3
                   className="
-                    text-2xl
-                    font-bold
-                    text-cyan-200
-                    mb-5
-                  "
+    text-3xl
+    font-black
+    mb-5
+    text-white
+    inline-flex
+    px-4
+    py-2
+    rounded-full
+    bg-white/10
+    backdrop-blur
+  "
                 >
                   {section.year}
                 </h3>
@@ -166,68 +172,79 @@ export default function Agenda() {
 
                   {section.items.map((event, i) => (
                     <motion.li
-                      key={i}
-                      whileHover={{
-                        y: -4,
-                        scale: 1.01,
-                      }}
-                      className="
-                        relative
-                        overflow-hidden
-                        border border-white/10
-                        shadow-2xl
-                        bg-gradient-to-br
-                        from-blue-950/80
-                        via-slate-800/70
-                        to-cyan-400/20
-                        backdrop-blur-sm
-                        p-5
-                      "
-                    >
+  key={i}
+  whileHover={{
+    y: -4,
+    scale: 1.01,
+  }}
+  className="
+    relative
+    overflow-hidden
+    group
+    p-5
+    border border-white/10
+    shadow-2xl
+    bg-gradient-to-br
+    from-blue-950/80
+    via-slate-800/70
+    to-cyan-400/20
+    backdrop-blur-sm
+    rounded-xl
+  "
+>
+  <div
+    className={`
+      absolute inset-0 opacity-20
+      bg-gradient-to-br ${section.color}
+    `}
+  />
 
-                      {/* REFLET */}
-                      <motion.div
-                        animate={{
-                          x: ["-150%", "250%"],
-                        }}
-                        transition={{
-                          duration: 7,
-                          repeat: Infinity,
-                          ease: "linear",
-                          delay: i * 0.6,
-                        }}
-                        className="
-                          absolute
-                          inset-0
-                          opacity-10
-                          bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
-                        "
-                      />
+  <motion.div
+    animate={{
+      x: ["-150%", "250%"],
+    }}
+    transition={{
+      duration: 7,
+      repeat: Infinity,
+      ease: "linear",
+      delay: i * 0.4,
+    }}
+    className="
+      absolute
+      inset-0
+      opacity-10
+      bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.8),transparent)]
+    "
+  />
 
-                      <div className="relative z-10">
+  <div className="relative z-10 flex gap-4">
 
-                        <p className="text-sm text-cyan-100/70">
-                          {event.date}
-                        </p>
+    <div>
 
-                        <p
-                          className="
-                            font-bold
-                            text-white
-                            text-lg
-                            mt-1
-                          "
-                        >
-                          {event.title}
-                        </p>
+      <p
+        className={`
+          text-sm
+          font-semibold
+          bg-gradient-to-r ${section.color}
+          bg-clip-text
+          text-transparent
+        `}
+      >
+        {event.date}
+      </p>
 
-                        <p className="text-sm text-slate-300 mt-1">
-                          {event.place}
-                        </p>
+      <p className="font-bold text-white text-lg mt-1">
+        {event.title}
+      </p>
 
-                      </div>
+      <p className="text-sm text-slate-300 mt-1">
+        {event.place}
+      </p>
 
-                    </motion.li>
+    </div>
+
+  </div>
+</motion.li>
                   ))}
 
                 </ul>

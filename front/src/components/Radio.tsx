@@ -6,10 +6,12 @@ import generation from "../assets/audio/generation_africa_-_25_05_16_frederique_
 import passion from "../assets/audio/lesfruitsdemapassion22-08-2016.ogg";
 import jb from "../assets/audio/jb_2016-03-26.ogg";
 
-type AudioItem = {
-  title: string;
-  file: string;
-};
+import logoIDFM from "../assets/idfm.jpeg";
+import logoAfrica from "../assets/africa.png";
+import logoPassion from "../assets/passion.jpg";
+import logoAligre from "../assets/aligre.jpg";
+import FRInter from "../assets/franceInter.jpeg";
+
 
 function RadioCard() {
   return (
@@ -23,6 +25,7 @@ function RadioCard() {
         overflow-hidden
         border border-white/10
         shadow-2xl
+        rounded-3xl
         bg-gradient-to-br
         from-blue-950/80
         via-slate-800/70
@@ -52,20 +55,36 @@ function RadioCard() {
 
       {/* HEADER */}
       <div className="relative z-10 text-center mb-5">
-
-        <motion.div
-          animate={{
-            y: [0, -4, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="text-4xl mb-3"
-        >
-          🎙️
-        </motion.div>
+<motion.div
+  animate={{
+    y: [0, -4, 0],
+  }}
+  transition={{
+    duration: 3,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+  className="
+    w-20
+    h-20
+    mx-auto
+    mb-3
+    overflow-hidden
+    rounded-full
+    bg-white
+    p-1
+  "
+>
+  <img
+    src={FRInter}
+    alt="France Inter"
+    className="
+      w-full
+      h-full
+      object-contain
+    "
+  />
+</motion.div>
 
         <h2 className="font-bold text-white text-xl">
           France Inter — Déjà debout
@@ -99,11 +118,52 @@ function RadioCard() {
   );
 }
 
+type AudioItem = {
+  title: string;
+  file: string;
+  logo: string;
+};
+
 const radio: AudioItem[] = [
-  { title: "Ballade Musicale, radio IDFM, région Paris Ile de France", file: balladeMusicale1 },
-  { title: "La grande Matinale de Génération africa, Paris", file: generation },
-  { title: "Fruits de ma passion, Radio Belge", file: passion },
-  { title: "Emission Jazzbox, radio Aligre", file: jb },
+  {
+    title: "Ballade Musicale, radio IDFM, région Paris Ile de France",
+    file: balladeMusicale1,
+    logo: logoIDFM,
+  },
+  {
+    title: "Africa n°1, émission La grande Matinale, Afrique, monde entier",
+    file: generation,
+    logo: logoAfrica,
+  },
+  {
+    title: "Radio Passion, émission Les Fruits de ma passion, Toute la Belgique Francophone",
+    file: passion,
+    logo: logoPassion,
+  },
+  {
+    title: "Radio Aligne, émission Jazz Box, Paris, France",
+    file: jb,
+    logo: logoAligre,
+  },
+];
+
+const colors = [
+  {
+    icon: "from-blue-500 to-indigo-500",
+    active: "from-blue-500/20 via-indigo-500/10 to-cyan-500/20",
+  },
+  {
+    icon: "from-pink-500 to-purple-500",
+    active: "from-pink-500/20 via-purple-500/10 to-indigo-500/20",
+  },
+  {
+    icon: "from-orange-400 to-pink-500",
+    active: "from-orange-400/20 via-pink-500/10 to-red-500/20",
+  },
+  {
+    icon: "from-cyan-500 to-blue-500",
+    active: "from-cyan-500/20 via-sky-500/10 to-blue-500/20",
+  },
 ];
 
 export default function Radio() {
@@ -442,10 +502,7 @@ export default function Radio() {
     rounded-xl
     border border-white/10
     shadow-2xl
-    bg-gradient-to-br
-    from-blue-950/80
-    via-slate-800/70
-    to-cyan-400/20
+    ${colors[index % colors.length].active}
     backdrop-blur-sm
     p-6
   "
@@ -515,7 +572,16 @@ export default function Radio() {
           flex-shrink-0
         "
       >
-        🎵
+        <img
+  src={currentAudio.logo}
+  alt={currentAudio.title}
+  className="
+    w-full
+    h-full
+    object-cover
+    rounded-full
+  "
+/>
       </motion.div>
 
       {/* INFOS */}
@@ -688,10 +754,8 @@ export default function Radio() {
             overflow-hidden
             border border-white/10
             shadow-2xl
-            bg-gradient-to-br
-            from-blue-950/80
-            via-slate-800/70
-            to-cyan-400/20
+            ${colors[index % colors.length].active}
+            rounded-3xl
             backdrop-blur-sm
             p-4
           "
@@ -725,34 +789,34 @@ export default function Radio() {
     }}
     onClick={() => selectAudio(index)}
     className={`
-      relative
-      overflow-hidden
-      p-4
-      rounded-xl
-      cursor-pointer
-      transition-all
-      flex
-      items-center
-      gap-4
-      mb-3
-      border
+  relative
+  overflow-hidden
+  p-4
+  rounded-2xl
+  cursor-pointer
+  transition-all
+  flex
+  items-center
+  gap-4
+  mb-3
+  border
 
-      ${
-        index === currentIndex
-          ? `
-            border-cyan-300/30
-            bg-gradient-to-r
-            from-cyan-400/20
-            via-sky-400/10
-            to-indigo-400/20
-            shadow-lg
-          `
-          : `
-            border-transparent
-            hover:bg-white/5
-          `
-      }
-    `}
+  ${
+    index % 4 === 0
+      ? "bg-gradient-to-br from-blue-500/15 to-indigo-500/15"
+      : index % 4 === 1
+      ? "bg-gradient-to-br from-pink-500/15 to-purple-500/15"
+      : index % 4 === 2
+      ? "bg-gradient-to-br from-orange-400/15 to-pink-500/15"
+      : "bg-gradient-to-br from-cyan-500/15 to-blue-500/15"
+  }
+
+  ${
+    index === currentIndex
+      ? "border-white/20 shadow-lg scale-[1.01]"
+      : "border-white/5"
+  }
+`}
   >
 
     {/* lumière */}
@@ -776,37 +840,44 @@ export default function Radio() {
     )}
 
     {/* RADIO ICON */}
-    <motion.div
-      animate={
-        index === currentIndex && isPlaying
-          ? {
-              rotate:[-5,5,-5]
-            }
-          : {}
-      }
-      transition={{
-        duration:1,
-        repeat:Infinity
-      }}
-      className={`
-        w-12
-        h-12
-        flex
-        items-center
-        justify-center
-        rounded-full
-        flex-shrink-0
-        text-xl
-
-        ${
-          index===currentIndex
-          ? "bg-cyan-400 text-black"
-          : "bg-white/10"
+    {/* RADIO ICON */}
+<motion.div
+  animate={
+    index === currentIndex && isPlaying
+      ? {
+          rotate: [-5, 5, -5],
         }
-      `}
-    >
-      🎙️
-    </motion.div>
+      : {}
+  }
+  transition={{
+    duration: 1,
+    repeat: Infinity,
+  }}
+  className={`
+    w-12
+    h-12
+    flex
+    items-center
+    justify-center
+    rounded-full
+    flex-shrink-0
+    text-xl
+    text-white
+    bg-gradient-to-br
+    ${colors[index % colors.length].icon}
+  `}
+>
+  <img
+  src={item.logo}
+  alt=""
+  className="
+    w-full
+    h-full
+    object-cover
+    rounded-full
+  "
+/>
+</motion.div>
 
     {/* TITRE */}
     <div className="flex-1">
