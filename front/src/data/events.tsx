@@ -4,14 +4,14 @@ export const events = [
     color: "from-cyan-500 to-blue-500",
     items: [
       {
+        date: "23 au 25 octobre",
+        title: "Exposition",
+        place: "Chelsea Town Hall, Londres",
+      },
+      {
           date: "28 mai",
           title: "Film vidéo",
           place: "Regard du Cygne, Paris 20ème",
-        },
-        {
-          date: "23 au 25 octobre",
-          title: "Exposition",
-          place: "Chelsea Town Hall, Londres",
         },
       {
         date: "21 février 2026 - 20h",
