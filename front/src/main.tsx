@@ -3,6 +3,7 @@ import { ApolloProvider } from '@apollo/client/react';
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import "./styles.css";
 
@@ -13,10 +14,11 @@ const client = new ApolloClient({
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ApolloProvider client={client}>
-
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+      <HelmetProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </HelmetProvider>
     </ApolloProvider>
   </React.StrictMode>,
 );

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
 // baiser
 import baiser1 from "../../src/assets/baiser/baiser1.jpg";
@@ -152,6 +153,23 @@ export default function Galerie() {
   };
 
   return (
+    <>
+  <Helmet>
+    <title>
+      Galerie | Frédérique Nalpas
+    </title>
+
+    <meta
+      name="description"
+      content="Découvrez les collections Envol, Tango Passion, Amor et les œuvres picturales de Frédérique Nalpas."
+    />
+
+    <meta
+      name="keywords"
+      content="Frédérique Nalpas, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
+    />
+  </Helmet>
+
     <section
       className="
         relative
@@ -252,7 +270,7 @@ export default function Galerie() {
               mb-4
             "
           >
-            Galerie Artistique
+Galerie de peintures et œuvres de Frédérique Nalpas
           </h1>
 
           <div
@@ -267,7 +285,45 @@ export default function Galerie() {
             "
           />
 
+    <div className="flex justify-center md:justify-end mt-6">
+  <a
+    href="https://frednalpas.livegalerie.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="
+      inline-flex
+      items-center
+      gap-2
+
+      px-5
+      py-3
+
+      rounded-2xl
+
+      border
+      border-white/10
+
+      bg-gradient-to-br
+      from-blue-950/80
+      via-slate-800/70
+      to-cyan-400/20
+
+      text-white
+      font-semibold
+
+      shadow-xl
+      backdrop-blur-sm
+
+      hover:scale-105
+      transition-all
+    "
+  >
+    🖼️ Acheter les œuvres
+  </a>
+</div>
+
         </motion.div>
+        
 
         {/* SECTIONS */}
         {sections.map((section, idx) => (
@@ -293,7 +349,7 @@ export default function Galerie() {
                   mb-3
                 "
               >
-                {section.title}
+                Collection {section.title}
               </h2>
 
               <div
@@ -360,7 +416,7 @@ export default function Galerie() {
 
                     <img
                       src={img}
-                      alt={section.title}
+                      alt={`${section.title}, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif`}
                       className="
                         w-full
                         h-72
@@ -464,7 +520,7 @@ export default function Galerie() {
     duration: 0.3,
   }}
   src={lightbox.images[lightbox.index]}
-  alt="preview"
+  alt="preview, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
   className="
     block
     h-auto
@@ -500,5 +556,6 @@ export default function Galerie() {
       </AnimatePresence>
 
     </section>
+    </>
   );
 }

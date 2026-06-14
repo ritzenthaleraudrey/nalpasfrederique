@@ -182,7 +182,7 @@ export default function Header() {
               border-l
               border-black/10
               bg-white
-              text-black
+              text-blue-900
               px-6
               py-6
               flex
@@ -269,7 +269,6 @@ export default function Header() {
                         px-4
                         py-3
                         font-bold
-                        text-black
                         hover:bg-pink-100
                         hover:text-pink-600
                         hover:translate-x-1

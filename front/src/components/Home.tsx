@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
 import bgVideo from "../assets/videos/rounded.mp4";
 import frederique from "../assets/Frederique_Nalpas.jpg";
@@ -39,6 +40,28 @@ export default function Home() {
   ];
 
   return (
+    <>
+  <Helmet>
+  <title>
+    Frédérique Nalpas | Pianiste, Peintre et Artiste Performeuse
+  </title>
+
+  <meta
+    name="description"
+    content="Site officiel de Frédérique Nalpas. Pianiste, peintre et artiste performeuse. Concerts, expositions, vidéos, presse et œuvres à découvrir."
+  />
+
+  <meta
+    property="og:title"
+    content="Frédérique Nalpas"
+  />
+
+  <meta
+    property="og:description"
+    content="Pianiste, peintre et artiste performeuse."
+  />
+</Helmet>
+
     <div className="relative isolate min-h-screen overflow-hidden bg-black text-white">
 
       {/* VIDEO BACKGROUND */}
@@ -117,7 +140,7 @@ export default function Home() {
       </div>
 
       {/* CONTENT */}
-      <div className="relative z-10">
+      <div className="relative z-10 -translate-y-[15px]">
 
         {/* HERO */}
         <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-6 md:pt-10">
@@ -266,31 +289,6 @@ export default function Home() {
     Voir les événements
   </Link>
 
-  <a
-    href="https://frednalpas.livegalerie.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="
-      inline-block
-      px-5
-      py-3
-      md:px-6
-      bg-white/90
-      text-blue-800
-      text-base
-      md:text-lg
-      font-['Instrument_Serif']
-      italic
-      hover:scale-105
-      hover:bg-white
-      transition
-      shadow-xl
-      rounded-1xl
-    "
-  >
-    Live galerie
-  </a>
-
 </motion.div>
 
               </div>
@@ -315,7 +313,7 @@ export default function Home() {
 
                 <img
                   src={frederique}
-                  alt="Concert live"
+                  alt="Concert live, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
                   className="
                     w-full
                     h-[200px]
@@ -454,5 +452,6 @@ export default function Home() {
 
       </div>
     </div>
+    </>
   );
 }

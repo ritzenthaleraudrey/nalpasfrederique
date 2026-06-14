@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
-import Piazzolla from "../assets/videos/Astor Piazzolla1.mp4";
+// import Piazzolla from "../assets/videos/Astor Piazzolla1.mp4";
 import mairie from "../assets/videos/captation mairie.mp4";
-import frantz from "../assets/videos/Franz Liszt.mp4";
+// import frantz from "../assets/videos/Franz Liszt.mp4";
 import nalpas1 from "../assets/videos/Nalpas vidéo 1.mp4";
 import nalpas3 from "../assets/videos/Nalpas video 3.mp4";
-import nice from "../assets/videos/PERFORMANCE NICE1.mp4";
+// import nice from "../assets/videos/PERFORMANCE NICE1.mp4";
 import piece from "../assets/videos/petite pièce nadia boulanger.mp4";
 import variations from "../assets/videos/variations lili boulanger.mp4";
 
@@ -31,29 +32,24 @@ export default function Videos() {
       src: "https://www.youtube.com/embed/VLxeHpuFvuM",
       isYoutube: true,
     },
-    {
-      title: "Les jeux d'eau à la Villa d'Est, Franz Liszt",
-      src: frantz,
-    },
-    {
-      title: "Saint Louis en l'Isle, Piazzolla",
-      src: Piazzolla,
-    },
-    {
-      title: "Performance Nice",
-      src: nice,
-    },
-    {
-      title: "Scène ouverte 28 juin",
-      src: "https://www.youtube.com/embed/ioyctSEYbLI",
-      isYoutube: true,
-    },
+    // {
+    //   title: "Les jeux d'eau à la Villa d'Est, Franz Liszt",
+    //   src: frantz,
+    // },
+    // {
+    //   title: "Saint Louis en l'Isle, Piazzolla",
+    //   src: Piazzolla,
+    // },
+    // {
+    //   title: "Performance Nice",
+    //   src: nice,
+    // },
     {
       title: "Performance Mairie Paris 7",
       src: mairie,
     },
     {
-      title: "Petit pièce Nadia Boulanger n°3",
+      title: "Petite pièce Nadia Boulanger n°3",
       src: variations,
     },
     {
@@ -75,7 +71,7 @@ export default function Videos() {
       src: nalpas1,
     },
     {
-      title: "Petit pièce n°2 Nadia Boulanger",
+      title: "Petite pièce n°2 Nadia Boulanger",
       src: nalpas3,
     },
     {
@@ -86,7 +82,24 @@ export default function Videos() {
   ];
 
   return (
-    <section
+    <>
+  <Helmet>
+    <title>
+      Vidéos et performances | Frédérique Nalpas
+    </title>
+
+    <meta
+      name="description"
+      content="Découvrez les collections Envol, Tango Passion, Amor et les œuvres picturales de Frédérique Nalpas."
+    />
+
+    <meta
+      name="keywords"
+      content="Frédérique Nalpas, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
+    />
+  </Helmet>
+  
+      <section
       className="
         relative
         isolate
@@ -350,28 +363,31 @@ md:h-[220px]
               setActiveVideo(null)
             }
             className="
-              fixed
-              inset-0
-              bg-black/90
-              flex
-              items-center
-              justify-center
-              p-4
-              z-50
-            "
+  fixed
+  inset-0
+  bg-black/90
+  flex
+  items-center
+  justify-center
+  pt-20
+  px-4
+  pb-4
+  z-[9999]
+"
           >
 
             <button
               onClick={() =>
                 setActiveVideo(null)
               }
-              className="
-                absolute
-                top-4
-                right-4
-                text-white
-                text-4xl
-              "
+             className="
+  absolute
+  top-20
+  right-6
+  text-white
+  text-4xl
+  z-[10000]
+"
             >
               ✕
             </button>
@@ -432,5 +448,6 @@ md:h-[220px]
       </AnimatePresence>
 
     </section>
+    </>
   );
 }

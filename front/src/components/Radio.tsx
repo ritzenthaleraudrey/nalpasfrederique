@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
 import balladeMusicale1 from "../assets/audio/20190304-ballademusicale-frederiquenalpas1.mp3";
 import generation from "../assets/audio/generation_africa_-_25_05_16_frederique_nalpas.ogg";
@@ -77,7 +78,7 @@ function RadioCard() {
 >
   <img
     src={FRInter}
-    alt="France Inter"
+    alt="France Inter, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
     className="
       w-full
       h-full
@@ -259,6 +260,23 @@ export default function Radio() {
   };
 
   return (
+    <>
+  <Helmet>
+    <title>
+      Radios et télévisions | Frédérique Nalpas
+    </title>
+
+    <meta
+      name="description"
+      content="Découvrez les collections Envol, Tango Passion, Amor et les œuvres picturales de Frédérique Nalpas."
+    />
+
+    <meta
+      name="keywords"
+      content="Frédérique Nalpas, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
+    />
+  </Helmet>
+
     <section
       className="
         relative
@@ -574,7 +592,7 @@ export default function Radio() {
       >
         <img
   src={currentAudio.logo}
-  alt={currentAudio.title}
+  alt={`${currentAudio.title}, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif`}
   className="
     w-full
     h-full
@@ -869,7 +887,7 @@ export default function Radio() {
 >
   <img
   src={item.logo}
-  alt=""
+  alt="peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
   className="
     w-full
     h-full
@@ -959,5 +977,6 @@ export default function Radio() {
 
       </div>
     </section>
+    </>
   );
 }

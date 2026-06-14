@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
 
 export default function Liens() {
   const liens = [
@@ -40,6 +41,23 @@ export default function Liens() {
   ];
 
   return (
+    <>
+  <Helmet>
+    <title>
+      Liens | Frédérique Nalpas
+    </title>
+
+    <meta
+      name="description"
+      content="Découvrez les collections Envol, Tango Passion, Amor et les œuvres picturales de Frédérique Nalpas."
+    />
+
+    <meta
+      name="keywords"
+      content="Frédérique Nalpas, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
+    />
+  </Helmet>
+
     <section
       className="
         relative
@@ -271,5 +289,6 @@ export default function Liens() {
 
       </div>
     </section>
+    </>
   );
 }

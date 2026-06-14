@@ -1,7 +1,29 @@
 import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
+
+import portrait from "../assets/portraitBio.jpeg"
+import portrait2 from "../assets/portraitBio2.jpeg"
 
 export default function Bio() {
   return (
+
+    <>
+  <Helmet>
+    <title>
+      Biographie | Frédérique Nalpas
+    </title>
+
+    <meta
+      name="description"
+      content="Découvrez les collections Envol, Tango Passion, Amor et les œuvres picturales de Frédérique Nalpas."
+    />
+
+    <meta
+      name="keywords"
+      content="Frédérique Nalpas, peinture, piano, musique, art, performance, concert, vidéo-projection, exposition, œuvre, couleur, jaune, bleu, rouge, clavier, voyage, pictural, sonore, enregistrement, écran, pastel, émotion, Liszt, Piazzolla, Chopin, livegalerie, prestation, presse, blanc, noir, lumière, carrière, Lyon, Paris, pianiste, peintre, Parisienne, Zaïre, Belgique, amour, femme, figuratif"
+    />
+  </Helmet>
+
     <section
       className="
         relative
@@ -124,7 +146,8 @@ export default function Bio() {
             "
           />
 
-          <div className="relative z-10 rounded-3xl">
+          <div className="relative z-10">
+           
 
             {/* TITLE */}
             <div className="text-center mb-10 rounded-3xl">
@@ -168,118 +191,151 @@ export default function Bio() {
                   text-lg
                 "
               >
-                La pianiste et peintre parisienne{" "}
-                <span className="font-bold text-cyan-300 text-xl md:text-1xl lg:text-2xl">
-  Frédérique Nalpas
-</span>{" "}
-                renouvelle sur scène le concert classique en public.
-                Pianiste et peintre, elle rêvait dès son plus jeune âge
-                de devenir pianiste… et elle le deviendra.
-              </motion.p>
+<div className="hidden lg:block float-right ml-6 mb-4">
+  <img
+    src={portrait}
+    alt="Frédérique Nalpas"
+    className="
+      w-[400px]
+      rounded-3xl
+      shadow-2xl
+      border
+      border-white/10
+    "
+  />
+</div>
+                  <>
+                    La pianiste et peintre parisienne <span className="font-bold text-cyan-300">Frédérique Nalpas</span> renouvelle sur scène le concert classique en public.
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="
-                  text-slate-100
-                  leading-relaxed
-                  text-lg
-                "
-              >
-                Enfant, elle admirait Degas et reproduisait ses danseuses,
-                comme une intuition de son avenir artistique.
-                Petite-nièce d’Antonin Artaud,
-                elle hérite d’une sensibilité intense et singulière.
-              </motion.p>
+                    <br />
+                    <br />
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="
-                  text-slate-100
-                  leading-relaxed
-                  text-lg
-                "
-              >
-                Sa passion la mène au Conservatoire Royal de Bruxelles
-                après une grande distinction à l’Académie d’Ottignies.
-                Elle poursuit ensuite ses études au Trinity College de Londres
-                et se perfectionne auprès de grands pianistes.
-              </motion.p>
+                    Dès son plus jeune âge, Frédérique ressent le besoin d’exprimer sa créativité et de transmettre ses émotions à travers son art, qu’il soit musical ou pictural. Enfant, elle admirait Degas et s’amusait à reproduire ses danseuses, comme une intuition de son avenir artistique.
 
-              {/* QUOTE */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="
-                  border-l-4
-                  border-cyan-300
-                  pl-6
-                  py-2
-                  my-8
-                "
-              >
+                    <br />
+                    <br />
 
-                <p
-                  className="
-                    italic
-                    text-cyan-100
-                    text-xl
-                    leading-relaxed
-                  "
-                >
-                  « C’est le mode le plus tactile dans la peinture,
-                  cela rejoint le contact que j’ai avec les touches du piano »
-                </p>
+                    Elle est la petite-nièce de <span className="font-bold text-sky-300">Antonin Artaud</span>, poète, écrivain et metteur en scène majeur du XXe siècle.
+                    <br />
+                    <br />
 
-              </motion.div>
+                    Elle débute le piano à l’âge de 16 ans en autodidacte. Son talent et son potentiel lui ouvrent rapidement les portes de l’Académie de Musique d’Ottignies (Belgique), dont elle sort avec une grande distinction en supérieur de piano.
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="
-                  text-slate-100
-                  leading-relaxed
-                  text-lg
-                "
-              >
-                Aujourd’hui, elle fusionne ses deux arts dans une
-                performance unique mêlant piano et projection de ses œuvres.
-              </motion.p>
+                    <br />
+                    <br />
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.6 }}
-                className="
-                  text-slate-100
-                  leading-relaxed
-                  text-lg
-                "
-              >
-                Présentée en France et à l’international,
-                cette expérience immersive séduit par son originalité
-                et son émotion.
-              </motion.p>
+                    Elle poursuit ensuite sa formation au Conservatoire Royal de Bruxelles et se perfectionne auprès de professeurs du Trinity College de Londres ainsi qu’auprès de grands noms du piano tels que{" "}
+                    <span className="font-bold text-cyan-300">
+                      Georges Pludermacher
+                    </span>
+                    ,{" "}
+                    <span className="font-bold text-cyan-300">
+                      Anne Queffélec
+                    </span>{" "}
+                    et{" "}
+                    <span className="font-bold text-cyan-300">
+                      François-René Duchâble
+                    </span>
+                    .
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7 }}
-                className="
-                  text-slate-100
-                  leading-relaxed
-                  text-lg
-                "
-              >
-                Sa démarche picturale, liée à la musique,
-                explore la danse, la sensualité et l’amour
-                à travers des œuvres vibrantes et expressives.
-              </motion.p>
+                    <br />
+                    <br />
+
+                    Elle travaille également avec des maîtres de l'
+                    <span className="font-bold text-sky-300">
+                      école russe du piano
+                    </span>
+                    .
+
+                    <br />
+                    <br />
+
+                    En parallèle, elle n’abandonne jamais son goût pour le dessin. Après des études à l’Académie de Bruxelles, elle intègre la prestigieuse École Supérieure des Arts de La Cambre dans l’atelier de pastel.
+
+                    <br />
+                    <br />
+
+                    À propos du pastel, elle confie :
+
+                    <br />
+
+                    <span className="italic text-cyan-200 block mt-3 mb-3 border-l-2 border-cyan-400 pl-4">
+                      « C’est le mode le plus tactile dans la peinture, cela rejoint le contact que j’ai avec les touches du piano. »
+                    </span>
+                    <div className="hidden lg:block float-left mr-6 mt-4 mb-4">
+  <img
+    src={portrait2}
+    alt="Frédérique Nalpas en concert"
+    className="
+      w-[360px]
+      rounded-3xl
+      shadow-2xl
+      border
+      border-white/10
+    "
+  />
+</div>
+
+                    Aujourd’hui, Frédérique fusionne ses deux arts dans une performance unique mêlant piano et vidéoprojections de ses œuvres en mouvement.
+
+                    <br />
+                    <br />
+
+                    De cette démarche sont nées plusieurs créations majeures :
+                    <span className="font-semibold text-white">
+                      {" "}
+                      Femmes en Musique
+                    </span>
+                    ,{" "}
+                    <span className="font-semibold text-white">
+                      Couleur Tango
+                    </span>{" "}
+                    et{" "}
+                    <span className="font-semibold text-white">
+                      Souffles de Femmes
+                    </span>
+                    , véritables voyages émotionnels entre musique et peinture.
+
+                    <br />
+                    <br />
+
+                    À l’issue d’une de ses représentations,{" "}
+                    <span className="font-bold text-orange-300">
+                      Lyon Mag
+                    </span>{" "}
+                    la décrit comme un véritable{" "}
+                    <span className="font-bold text-orange-200">
+                      « OVNI »
+                    </span>{" "}
+                    de la scène artistique.
+
+                    <br />
+                    <br />
+
+                    De concerts en expositions, Frédérique se produit en France, notamment à Paris et Lyon, mais également aux Pays-Bas, à Bruxelles, en Allemagne, à Londres, à Milan lors de l'
+                    <span className="font-bold text-pink-300">
+                      Exposition Universelle de 2015
+                    </span>
+                    , ainsi qu’au Maroc à l’occasion de la{" "}
+                    <span className="font-bold text-pink-300">
+                      COP22
+                    </span>
+                    .
+                  </>
+                </motion.p>
+                <div className="lg:hidden mt-8">
+  <img
+    src={portrait}
+    alt="Frédérique Nalpas"
+    className="
+      w-full
+      rounded-3xl
+      shadow-2xl
+      border
+      border-white/10
+    "
+  />
+</div>
 
             </div>
 
@@ -289,5 +345,6 @@ export default function Bio() {
 
       </div>
     </section>
+    </>
   );
 }
