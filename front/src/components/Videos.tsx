@@ -23,8 +23,13 @@ export default function Videos() {
 
   const videos: VideoType[] = [
     {
+      title: "Performance en live de Frédérique Nalpas avec Chopin et Liszt",
+      src: "https://www.youtube.com/embed/dWtciaIBaas",
+      isYoutube: true,
+    },
+    {
       title: "C'est l'amour, Astor Piazzolla",
-      src: "https://www.youtube.com/embed/vwReGEncZUE",
+      src: "https://www.youtube.com/embed/JQpNEHe-cYc",
       isYoutube: true,
     },
     {
@@ -36,10 +41,7 @@ export default function Videos() {
     //   title: "Les jeux d'eau à la Villa d'Est, Franz Liszt",
     //   src: frantz,
     // },
-    // {
-    //   title: "Saint Louis en l'Isle, Piazzolla",
-    //   src: Piazzolla,
-    // },
+    
     // {
     //   title: "Performance Nice",
     //   src: nice,
@@ -63,7 +65,7 @@ export default function Videos() {
     },
     {
       title: "Baisers",
-      src: "https://www.youtube.com/embed/ka-2WHBkYHA",
+      src: "https://www.youtube.com/embed/q8dDxouLYgk",
       isYoutube: true,
     },
     {
