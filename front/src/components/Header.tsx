@@ -27,7 +27,7 @@ export default function Header() {
         border-b border-white/10
         shadow-2xl
         bg-gradient-to-r
-        from-blue-500
+        from-blue-800
         via-pink-500
         to-orange-400
       "
