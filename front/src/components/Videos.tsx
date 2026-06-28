@@ -58,11 +58,11 @@ export default function Videos() {
       title: "Variation Lili Boulanger",
       src: piece,
     },
-    {
-      title: "D'un vieux jardin",
-      src: "https://www.youtube.com/embed/MI0HRzbDLL0",
-      isYoutube: true,
-    },
+    // {
+    //   title: "D'un vieux jardin",
+    //   src: "https://www.youtube.com/embed/MI0HRzbDLL0",
+    //   isYoutube: true,
+    // },
     {
       title: "Baisers",
       src: "https://www.youtube.com/embed/q8dDxouLYgk",
@@ -76,11 +76,11 @@ export default function Videos() {
       title: "Petite pièce n°2 Nadia Boulanger",
       src: nalpas3,
     },
-    {
-      title: "Feministival",
-      src: "https://www.youtube.com/embed/QizmbphJ5uQ",
-      isYoutube: true,
-    },
+    // {
+    //   title: "Feministival",
+    //   src: "https://www.youtube.com/embed/QizmbphJ5uQ",
+    //   isYoutube: true,
+    // },
   ];
 
   return (
