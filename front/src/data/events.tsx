@@ -1,11 +1,27 @@
 export const events = [
   {
+    year: "2027",
+    color: "from-violet-500 to-fuchsia-500",
+    items: [
+      {
+        date: "13 janvier",
+        title: "Récital Chopin Liszt",
+        place: "Paris Montmartre",
+      },
+    ],
+  },
+  {
     year: "2026",
     color: "from-cyan-500 to-blue-500",
     items: [
       {
+        date: "10 novembre",
+        title: "Performance piano peinture",
+        place: "La Couarde sur Mer, Ile de Ré",
+      },
+      {
         date: "23 au 25 octobre",
-        title: "Exposition",
+        title: "Exposition et projection du film",
         place: "Chelsea Town Hall, Londres",
       },
       {
