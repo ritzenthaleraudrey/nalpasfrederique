@@ -1,4 +1,6 @@
 import genreClimat from "../../src/assets/presse/Genre et climat.pdf"
+import kitFR from "../../src/assets/presse/Frederique_Nalpas_Press_Kit_FR.pdf"
+import kitEN from "../../src/assets/presse/Frederique_Nalpas_Press_Kit_EN.pdf"
 import maisonJardin from "../../src/assets/presse/MAISON-JARDIN.pdf"
 import pratiqueArts from "../../src/assets/presse/Pratique-des-arts.pdf"
 import gazetteYvelines from "../../src/assets/presse/Gazette en Yveline 22 1 2020.pdf"
@@ -33,6 +35,14 @@ import semaine from "../../src/assets/presse/semaine.jpg"
 import tvgmag from "../../src/assets/presse/tgvmag.jpg"
 
 export const articles = [
+    {
+      title: "Un film de 20 minutes — Mai 2026 — Chopin & Liszt, entre piano et peinture",
+      file: kitFR,
+    },
+    {
+      title: "A 20-minute film · May 2026 · Chopin & Liszt, between piano and painting",
+      file: kitEN,
+    },
     {
       title: "COP 22 Marrakech 2016 ",
       file: genreClimat,
