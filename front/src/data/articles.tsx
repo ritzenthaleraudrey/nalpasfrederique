@@ -36,11 +36,11 @@ import tvgmag from "../../src/assets/presse/tgvmag.jpg"
 
 export const articles = [
     {
-      title: "Un film de 20 minutes — Mai 2026 — Chopin & Liszt, entre piano et peinture",
+      title: "Dossier de presse",
       file: kitFR,
     },
     {
-      title: "A 20-minute film · May 2026 · Chopin & Liszt, between piano and painting",
+      title: "Press kits",
       file: kitEN,
     },
     {
